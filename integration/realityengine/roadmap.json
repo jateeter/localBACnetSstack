@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "PLANNED_BACNET_SYNTHETIC_SOURCE_ROADMAP",
+  "repository": "jateeter/localBACnetSstack",
+  "integrationTargetVersion": "0.0.4",
+  "upstreamLibraryVersionAtInspection": "1.8.0",
+  "upstreamSourceCommit": "23d0fbf9756932569c8ac9611d36101642f31c1a",
+  "inspectionDate": "2026-12-02",
+  "status": "PLANNED_NOT_IMPLEMENTED",
+  "milestoneURL": "https://github.com/jateeter/localBACnetSstack/milestone/1",
+  "issueTracking": "ISSUES_DISABLED_USE_VERSIONED_BACKLOG_AND_MILESTONE_PR",
+  "analysis": "doc/realityengine_integration_analysis.md",
+  "roadmap": "doc/realityengine_v0_0_4_roadmap.md",
+  "syntheticOnly": true,
+  "physicalDeviceControlIncluded": false,
+  "energyV003AdmissionGranted": false,
+  "installationPerformed": false,
+  "buildPerformed": false,
+  "workstreams": [
+    {
+      "id": "BNS01",
+      "title": "Baseline and provenance",
+      "status": "PLANNED",
+      "dependsOn": [],
+      "requiredEvidence": [
+        "source pins",
+        "SBOM and rights",
+        "advisory disposition"
+      ]
+    },
+    {
+      "id": "BNS02",
+      "title": "Isolated SC toolchain and bounded builds",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS01"
+      ],
+      "requiredEvidence": [
+        "dependency build flags",
+        "macOS/headless tests",
+        "measured transport"
+      ]
+    },
+    {
+      "id": "BNS03",
+      "title": "Provisioning manifest and identity allocation",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS01"
+      ],
+      "requiredEvidence": [
+        "schema rejection cases",
+        "unique identities",
+        "resource ownership"
+      ]
+    },
+    {
+      "id": "BNS04",
+      "title": "PKI and synthetic SC topology",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS02",
+        "BNS03"
+      ],
+      "requiredEvidence": [
+        "hub plus two devices and client",
+        "negative identity tests",
+        "partial-start cleanup"
+      ]
+    },
+    {
+      "id": "BNS05",
+      "title": "Deterministic synthetic objects and faults",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS02",
+        "BNS03"
+      ],
+      "requiredEvidence": [
+        "logical-clock oracle",
+        "point/counter precision",
+        "quality/fault trace"
+      ]
+    },
+    {
+      "id": "BNS06",
+      "title": "Read-only acquisition and normalized envelopes",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS04",
+        "BNS05"
+      ],
+      "requiredEvidence": [
+        "wire readback oracle",
+        "write-denial traces",
+        "freshness and provenance"
+      ]
+    },
+    {
+      "id": "BNS07",
+      "title": "RealityEngine Source and CI integration",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS06"
+      ],
+      "requiredEvidence": [
+        "reviewed cross-repo contracts",
+        "actual native/PE ingestion",
+        "required follower evidence"
+      ]
+    },
+    {
+      "id": "BNS08",
+      "title": "Adversarial and crash recovery qualification",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS07"
+      ],
+      "requiredEvidence": [
+        "failure matrix",
+        "source-epoch recovery",
+        "authentic retained receipts"
+      ]
+    },
+    {
+      "id": "BNS09",
+      "title": "Isolated packaging and operations",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS08"
+      ],
+      "requiredEvidence": [
+        "reproducible runtime",
+        "external secrets",
+        "owned teardown"
+      ]
+    },
+    {
+      "id": "BNS10",
+      "title": "V0.0.4 release acceptance",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS09"
+      ],
+      "requiredEvidence": [
+        "all BSAC results",
+        "independent tested-head review",
+        "approved package/recovery evidence"
+      ]
+    }
+  ],
+  "acceptanceCases": [
+    {
+      "id": "BSAC01",
+      "title": "Pinned build and provenance",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC02",
+      "title": "Manifest and two-device provisioning",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC03",
+      "title": "Secure peer identity and channel policy",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC04",
+      "title": "Wire semantics and numeric precision",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC05",
+      "title": "Deterministic semantic trace",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC06",
+      "title": "Quality and freshness exclusion",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC07",
+      "title": "Identity/reply/replay/clock integrity",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC08",
+      "title": "Disconnect and crash recovery",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC09",
+      "title": "Server-side write denial",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC10",
+      "title": "Actual native/PE source delivery",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC11",
+      "title": "Owned lifecycle and synthetic segregation",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC12",
+      "title": "Reviewed authentic release evidence",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    }
+  ]
+}
