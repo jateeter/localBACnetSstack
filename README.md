@@ -209,3 +209,11 @@ skarg@users.sourceforge.net
 ASHRAE® and BACnet® are registered trademarks of the
 American Society of Heating, Refrigerating and Air-Conditioning Engineers, Inc.
 180 Technology Parkway NW, Peachtree Corners, Georgia 30092 US.
+
+## RealityEngine fork integration roadmap
+
+This fork tracks synthetic BACnet/SC source provisioning for RealityEngine as a
+separate integration target V0.0.4. See the [local analysis](doc/realityengine_integration_analysis.md),
+[V0.0.4 roadmap](doc/realityengine_v0_0_4_roadmap.md) and
+[machine-readable backlog](integration/realityengine/roadmap.json). These planning
+assets do not change upstream library version 1.8.0 or claim a provisioned service.
