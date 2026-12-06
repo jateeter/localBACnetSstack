@@ -856,6 +856,11 @@ BSC_WEBSOCKET_RET bws_srv_start(
     info.options |= LWS_SERVER_OPTION_DO_SSL_GLOBAL_INIT;
     info.options |= LWS_SERVER_OPTION_FAIL_UPON_UNABLE_TO_BIND;
     info.options |= LWS_SERVER_OPTION_REQUIRE_VALID_OPENSSL_CLIENT_CERT;
+#if defined(RE_BACNET_SC_TLS13_ONLY) && !defined(LWS_WITH_MBEDTLS)
+    /* Explicit RealityEngine TLS1.3 provider build. */
+    info.ssl_options_set |=
+        SSL_OP_NO_TLSv1 | SSL_OP_NO_TLSv1_1 | SSL_OP_NO_TLSv1_2;
+#endif
     info.timeout_secs = timeout_s;
     info.connect_timeout_secs = timeout_s;
     info.user = ctx;

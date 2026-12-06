@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "providerId": "bacnet-fsgim",
+  "repository": "jateeter/localBACnetSstack",
+  "localDirectoryAliases": [
+    "localBACnetStack",
+    "localBACnetSstack"
+  ],
+  "integrationTargetVersion": "0.0.4",
+  "deliveryModel": "MCP_A2A_SPECIALIST_AGENT_INTEGRATION",
+  "energyContext": "ASHRAE_STANDARD_201_FSGIM",
+  "targetCoverage": "ALL_APPLICABLE_BEHIND_THE_METER_ASSETS_AND_FUNCTIONS",
+  "wireTransport": "BACNET_SC_REQUIRED_NO_SILENT_IP_FALLBACK",
+  "agentTransport": "MCP_STREAMABLE_HTTPS_MTLS_TLS13",
+  "ownership": {
+    "BACnet": "localBACnetSstack",
+    "orchestration": "RealityEngine_CI",
+    "semanticMappingsAndAdmission": "RealityEngine_Machines"
+  },
+  "behindMeterRequirements": [
+    "facility-and-pcc-metering",
+    "loads-and-load-control",
+    "storage-and-inverters",
+    "generation",
+    "ev-and-evse",
+    "switching-and-protection-state",
+    "schedules-and-demand-response",
+    "quality-freshness-and-device-identity"
+  ],
+  "coverageRule": "Trace every applicable FSGIM asset/function and standard-defined class to actual BACnet object/property and governed integration evidence. A generic object or provider advertisement does not establish complete coverage.",
+  "sourceMappingRule": "Follow the MQTT pattern: stable source/object/property identities, explicit units/scale/sign/quality/freshness, existing authorized source allocation, actual native delivery/readback and recovery evidence.",
+  "status": "UNIVERSE_PROVIDER_CONTRACT_NOT_FULL_BACNET_QUALIFICATION",
+  "syntheticSourceProvisioning": "BNS01_BNS10_PENDING_EXECUTION",
+  "nativeBACnetVerified": false,
+  "fsgimCoverageVerified": false,
+  "energyDomainAdmission": false,
+  "role": "BEHIND_THE_METER_SIMULATED_PLANT_AND_BACNET_SOURCE_PROVIDER",
+  "observationPath": "SIMULATED_ASSET_TO_BACNET_SC_TO_NORMALIZED_REALITYENGINE_SOURCE",
+  "actuationPath": "AGENTIC_DISPATCH_TO_NATIVE_AUTHORIZATION_TO_SIMULATED_ACTUATION_TO_BACNET_READBACK",
+  "mcpRole": "OPTIONAL_GOVERNED_AGENT_CONTROL_CAPABILITY_NOT_A_REPLACEMENT_FOR_BACNET_SOURCE_OBSERVATIONS",
+  "componentSimulator": "integration/realityengine/btm_simulator.py",
+  "componentSimulatorScope": "REDUCED_ORDER_INITIAL_COMPONENT_NOT_FULL_ASSET_SIMULATION",
+  "nativeComponentEvidence": "integration/realityengine/component-evidence.json"
+}

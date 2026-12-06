@@ -1129,6 +1129,19 @@ if(BACNET_STACK_BUILD_APPS)
       src/bacnet/basic/server/bacnet_port_mstp.c
     )
     target_link_libraries(bacbasic PRIVATE ${PROJECT_NAME})
+    if(BACDL_BSC)
+      add_executable(bacbtm
+        apps/realityengine-btm/main.c
+        src/bacnet/basic/server/bacnet_basic.c
+        src/bacnet/basic/server/bacnet_device.c
+        src/bacnet/basic/server/bacnet_port.c
+        src/bacnet/basic/server/bacnet_port_bzll.c
+        src/bacnet/basic/server/bacnet_port_ipv4.c
+        src/bacnet/basic/server/bacnet_port_ipv6.c
+        src/bacnet/basic/server/bacnet_port_mstp.c)
+      target_link_libraries(bacbtm PRIVATE ${PROJECT_NAME})
+    endif()
+
     target_compile_options(bacbasic PRIVATE
       # Unreachable code because we have endless loop.
       $<$<C_COMPILER_ID:MSVC>:/wd4702>

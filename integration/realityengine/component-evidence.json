@@ -1,0 +1,135 @@
+{
+  "kind": "ACTUAL_ISOLATED_BACNET_SC_COMPONENT_NOT_DOMAIN_ACCEPTANCE",
+  "results": [
+    {
+      "case": "TLS1_3_ACCEPTED",
+      "result": "PASS"
+    },
+    {
+      "case": "TLS12_REFUSED",
+      "result": "PASS"
+    },
+    {
+      "case": "MISSING_CLIENT_CERTIFICATE_REFUSED",
+      "result": "PASS"
+    },
+    {
+      "case": "BACNET_SC_READ_BEFORE_DISPATCH",
+      "result": "PASS",
+      "expectedKw": "3",
+      "actual": "3.000000"
+    },
+    {
+      "case": "SIGNED_HARNESS_DISPATCH_THEN_NATIVE_BACNET_READBACK",
+      "result": "PASS",
+      "expectedKw": "0",
+      "actual": "0.000000"
+    },
+    {
+      "case": "REMOTE_BACNET_WRITE_REJECTED_UNCHANGED_READBACK",
+      "result": "PASS"
+    },
+    {
+      "case": "STALE_PUBLISHER_READBACK_UNRELIABLE",
+      "result": "PASS",
+      "actual": "communication-failure"
+    },
+    {
+      "case": "CERTIFICATE_BYPASS_CONFIGURATION_REFUSED",
+      "result": "PASS"
+    }
+  ],
+  "passed": true,
+  "synthetic": true,
+  "hubUrl": "wss://127.0.0.1:64135",
+  "fixtureProfile": {
+    "runId": "synthetic.bacnet.sc.btm",
+    "syntheticOnly": true,
+    "assets": [
+      {
+        "id": "pcc",
+        "kind": "pcc"
+      },
+      {
+        "id": "load",
+        "kind": "critical_load",
+        "parameters": {
+          "rated_kw": "5"
+        }
+      },
+      {
+        "id": "pv",
+        "kind": "pv",
+        "parameters": {
+          "rated_kw": "2"
+        }
+      },
+      {
+        "id": "battery",
+        "kind": "storage",
+        "parameters": {
+          "rated_kw": "4",
+          "capacity_kwh": "10",
+          "stored_kwh": "5"
+        }
+      },
+      {
+        "id": "breaker",
+        "kind": "breaker"
+      },
+      {
+        "id": "protection",
+        "kind": "protection"
+      }
+    ]
+  },
+  "sourceScope": "THREE_NATIVE_ANALOG_INPUT_POINTS",
+  "nativePEIngressVerified": false,
+  "agenticDispatchTransportVerified": false,
+  "actuationAuthority": "TASK_OWNED_SIGNED_HARNESS_NOT_LIVE_AGENT",
+  "fullBehindMeterSimulationVerified": false,
+  "fsgimCoverageVerified": false,
+  "domainAdmission": false,
+  "buildInputs": {
+    "CMakeLists.txt": "1f2f89df2a96ff3f5455a2909ec9f21ba9c1b92071390c25156fdd25e6fdef0b",
+    "apps/realityengine-btm/main.c": "9969c5fbf2ee8a1ea3b7dc144e22ca16017df2dfd5dd1cfcb6a61d55fa03f159",
+    "ports/bsd/websocket-cli.c": "a3f2e37012d7bc0ebb37bdaaef71ed838922b62f1bd591290e2af1659b846d5d",
+    "ports/bsd/websocket-srv.c": "5da88604b3732ae486f348acb98917d0e01caf6c41667b0a6365afd9980a29a0",
+    "integration/realityengine/btm_simulator.py": "9db25fe13d8fd8836fe230e0fcf9dd74ad2a445da89d10292317f634e02379f8"
+  },
+  "dependencyInputs": {
+    "cmake": {
+      "name": "cmake",
+      "version": "3.31.10",
+      "filename": "cmake-3.31.10-py3-none-macosx_10_10_universal2.whl",
+      "url": "https://files.pythonhosted.org/packages/99/3b/6ed408a99709808df4014bead522e075f0e8d1100e6d886eb5bc30fee04e/cmake-3.31.10-py3-none-macosx_10_10_universal2.whl",
+      "sha256": "ad697643a00d9ba85179590a383c4f7401169b55ebf4b8b2938daf28c6bdeb6d"
+    },
+    "sources": [
+      {
+        "name": "libwebsockets",
+        "url": "https://codeload.github.com/warmcat/libwebsockets/tar.gz/2288cf200bc1c28680765bd4f07e437356106c2d",
+        "filename": "libwebsockets.tar.gz",
+        "sha256": "ccfc63f83410d73fe16155aab9f9847d71fbe3cdf849b88e5bfa396f729d8ec8",
+        "publishedAssetDigest": null
+      },
+      {
+        "name": "pkgconf",
+        "url": "https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.11/pkgconf-3.0.11.tar.xz",
+        "filename": "pkgconf.tar.xz",
+        "sha256": "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4",
+        "publishedAssetDigest": "sha256:d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
+      }
+    ],
+    "libwebsocketsCommit": "2288cf200bc1c28680765bd4f07e437356106c2d",
+    "lwsMaxSmp": 32
+  },
+  "sourceBaseCommitAtBuild": "5bb786034",
+  "scope": "ACTUAL_NATIVE_THREE_POINT_COMPONENT_ONLY_NOT_COMPLETE_SOURCE_OR_AGENT_INTEGRATION",
+  "nativeBinariesSHA256": {
+    "bacbtm": "9c67222b2489ed06730120a23e54a090395df11ec29e377dda5fe48319865cbd",
+    "bacschub": "a72270ee5092d32bc10f688c00d480ec2309afecfaac9620782b63d2f5d71ecf",
+    "bacrp": "7c18d23b693bb2a56e961e22f8259b1bda8a74094d58cd8b0e4504c4e36a7581",
+    "bacwp": "3c7d46cd758442c44406d69df4518be51f852c21707189194d0adefb687c7e54"
+  }
+}
