@@ -217,3 +217,7 @@ separate integration target V0.0.4. See the [local analysis](doc/realityengine_i
 [V0.0.4 roadmap](doc/realityengine_v0_0_4_roadmap.md) and
 [machine-readable backlog](integration/realityengine/roadmap.json). These planning
 assets do not change upstream library version 1.8.0 or claim a provisioned service.
+
+## RealityEngine behind-the-meter integration
+
+See [the BACnet simulated plant/Source and governed agentic actuation contract](integration/realityengine/README.md) and its V0.0.4 roadmap. Full behind-meter coverage is the owner-selected target; implemented components and verified integrations are explicitly distinguished.

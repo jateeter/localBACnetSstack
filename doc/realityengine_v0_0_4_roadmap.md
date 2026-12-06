@@ -4,7 +4,7 @@ Tracking: [V0.0.4 milestone](https://github.com/jateeter/localBACnetSstack/miles
 Issues are disabled in this fork; the versioned backlog and milestone-associated
 roadmap PR provide tracking without changing repository settings.
 
-Status: PLANNED. Target: this fork's RealityEngine integration capability V0.0.4,
+Status: initial components implemented; full simulation and integrations in progress. Target: this fork's RealityEngine integration capability V0.0.4,
 using a separately pinned upstream BACnet library version. Analysis is in
 [the inspection record](realityengine_integration_analysis.md); the machine-readable
 backlog is [roadmap.json](../integration/realityengine/roadmap.json).
@@ -115,3 +115,9 @@ tooling, pin a compatible SC dependency set and define an out-of-tree build. If
 a missing tool requires changing the host installation, obtain that approval
 before installation. Then run a bounded isolated hub/device read with exact
 transport evidence. Do not begin with generic demo startup on a shared network.
+
+## Owner architecture refinement — 6 December 2026
+
+[The provider contract](../integration/realityengine/README.md) governs current implementation. BACnet is the behind-the-meter simulated plant and Source provider; governed agentic dispatch supplies operational actuation, followed by BACnet readback. This is not merely an MCP endpoint or a read-only data simulator. BNS11 adds the actual native Source/agentic actuation loop; BNS12 requires every applicable FSGIM behind-meter asset and operation, and BNS10 now depends on both. Component results do not close BSAC or Energy cases. The isolated SC toolchain was explicitly approved; no global installation/trust changes were made.
+
+BSAC13 requires actual native Source ingestion and governed agentic operational actuation with BACnet readback. BSAC14 requires complete applicable behind-meter asset/function/operation simulation coverage. Both are NOT_RUN; initial eight-case SC component evidence does not close them.

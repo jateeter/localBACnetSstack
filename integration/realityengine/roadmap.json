@@ -6,7 +6,7 @@
   "upstreamLibraryVersionAtInspection": "1.8.0",
   "upstreamSourceCommit": "23d0fbf9756932569c8ac9611d36101642f31c1a",
   "inspectionDate": "2026-12-02",
-  "status": "PLANNED_NOT_IMPLEMENTED",
+  "status": "IMPLEMENTATION_IN_PROGRESS_COMPONENTS_NOT_FULL_SIMULATION",
   "milestoneURL": "https://github.com/jateeter/localBACnetSstack/milestone/1",
   "issueTracking": "ISSUES_DISABLED_USE_VERSIONED_BACKLOG_AND_MILESTONE_PR",
   "analysis": "doc/realityengine_integration_analysis.md",
@@ -14,13 +14,13 @@
   "syntheticOnly": true,
   "physicalDeviceControlIncluded": false,
   "energyV003AdmissionGranted": false,
-  "installationPerformed": false,
-  "buildPerformed": false,
+  "installationPerformed": true,
+  "buildPerformed": true,
   "workstreams": [
     {
       "id": "BNS01",
       "title": "Baseline and provenance",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [],
       "requiredEvidence": [
         "source pins",
@@ -31,7 +31,7 @@
     {
       "id": "BNS02",
       "title": "Isolated SC toolchain and bounded builds",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "BNS01"
       ],
@@ -44,7 +44,7 @@
     {
       "id": "BNS03",
       "title": "Provisioning manifest and identity allocation",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "BNS01"
       ],
@@ -85,7 +85,7 @@
     {
       "id": "BNS06",
       "title": "Read-only acquisition and normalized envelopes",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "BNS04",
         "BNS05"
@@ -125,7 +125,7 @@
     {
       "id": "BNS09",
       "title": "Isolated packaging and operations",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "BNS08"
       ],
@@ -140,12 +140,43 @@
       "title": "V0.0.4 release acceptance",
       "status": "PLANNED",
       "dependsOn": [
-        "BNS09"
+        "BNS09",
+        "BNS11",
+        "BNS12"
       ],
       "requiredEvidence": [
         "all BSAC results",
         "independent tested-head review",
         "approved package/recovery evidence"
+      ]
+    },
+    {
+      "id": "BNS11",
+      "title": "Native BACnet Sources and governed agentic operational actuation loop",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS06",
+        "BNS07",
+        "BNS08"
+      ],
+      "requiredEvidence": [
+        "Actual BACnet/SC observations provision and update authorized native Sources with proper units/quality/freshness/epochs",
+        "Actual MCP/A2A agentic dispatch traverses independent native authority and safety gate",
+        "Authorized simulator changes correlate with BACnet readback; denial, timeout, replay, restart and uncertain completion retain zero unauthorized writes and reconciliation"
+      ]
+    },
+    {
+      "id": "BNS12",
+      "title": "Complete FSGIM behind-the-meter asset and operation simulation coverage",
+      "status": "PLANNED",
+      "dependsOn": [
+        "BNS05",
+        "BNS06"
+      ],
+      "requiredEvidence": [
+        "Every applicable standards-defined behind-meter asset/function has an explicit model and BACnet property mapping, including EV/EVSE, electrical/thermal loads, storage, DER/inverters, metering, switching/protection, controllers and schedules",
+        "Independent per-asset and coupled numerical/state/quality oracles and declared fidelity limits",
+        "Full connected/island/restore lifecycle, operational commands, scheduling, failures and recovery tested; no generic-point-as-class or blanket physical/standards conformance claim"
       ]
     }
   ],
@@ -221,6 +252,29 @@
       "title": "Reviewed authentic release evidence",
       "status": "NOT_RUN",
       "resultReceipt": null
+    },
+    {
+      "id": "BSAC13",
+      "title": "Actual native Sources and governed agentic actuation with BACnet readback",
+      "status": "NOT_RUN",
+      "resultReceipt": null
+    },
+    {
+      "id": "BSAC14",
+      "title": "Every applicable behind-meter FSGIM asset/function and operation modeled and verified",
+      "status": "NOT_RUN",
+      "resultReceipt": null
     }
-  ]
+  ],
+  "ownerArchitecture": {
+    "decisionDate": "2026-12-06",
+    "plant": "FULL_BEHIND_THE_METER_ASSET_AND_OPERATION_SIMULATION_TARGET",
+    "observations": "BACNET_SOURCES_TO_REALITYENGINE",
+    "actuation": "GOVERNED_AGENTIC_DISPATCH_TO_SIMULATOR_WITH_BACNET_READBACK",
+    "context": "ASHRAE_FSGIM_OPCUA_DI_BEDES",
+    "fullSimulationVerified": false,
+    "nativeSourceIngressVerified": false,
+    "agenticDispatchVerified": false
+  },
+  "installationScope": "OWNER_APPROVED_TASK_OWNED_CMAKE_PKGCONF_LIBWEBSOCKETS_NO_GLOBAL_CHANGES"
 }

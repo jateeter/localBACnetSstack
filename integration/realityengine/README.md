@@ -1,0 +1,38 @@
+# RealityEngine BACnet behind-the-meter provider
+
+Owner direction, 6 December 2026: this stack provides the **full simulated behind-the-meter plant and its operations**. BACnet supplies the observable Sources to RealityEngine. Agentic dispatches provide operational actuation through the independent native authorization/safety boundary. The loop is:
+
+`simulated assets → BACnet/SC values/quality → normalized PE Sources → governed agentic dispatch → authorized simulator actuation → BACnet/SC readback`
+
+MCP/A2A are agent integration interfaces; MCP discovery does not replace BACnet observations, and a tool response does not prove actuation. ASHRAE Standard 201 FSGIM remains the umbrella for every applicable asset/function; existing OPC UA DI and BEDES/BuildingSync identity/attribute/metric mappings remain required. Full coverage is the target, not a claim that the upstream stack alone or this first component implements every class.
+
+## Implemented first vertical slice
+
+- `provider.json`: universe identity, ownership, complete behind-meter target and separate observation/actuation paths. Recognizes the owner shorthand `localBACnetStack` and actual fork/directory `localBACnetSstack`.
+- `btm_simulator.py`: deterministic, explicitly stepped reduced-order electrical component. PV/load/storage balance, storage energy limits, signed run/asset/operation/deadline-bound dispatch, replay conflict rejection, protection hold and explicit unqualified island balance. It is neither a complete electrical/thermal plant nor a production authority service.
+- `apps/realityengine-btm/main.c`: SC-only, TLS1.3-only build, read-only Analog Input observation publisher. Receives bounded atomic local snapshots; exposes values, units and unreliable/out-of-service status on stale or malformed input. All confirmed remote services except ReadProperty/ReadPropertyMultiple are rejected; agent actuation changes the simulator through its separate governed boundary. No unsafe sample-script certificate bypass or silent BACnet/IP fallback.
+- `universe.py`: read-only provider description and optional bounded MCP capability probe with TLS1.3/mTLS, correlated JSON/SSE responses and no tool calls. This is discovery evidence, not native Source delivery or operational actuation.
+
+RealityEngine_CI owns `scripts/build-bacnet-stack.py`, the isolated toolchain/build and `scripts/test-bacnet-btm.py`. Build controls require libwebsockets `LWS_MAX_SMP=32`. User-approved tool installation is isolated under `.ei-task-runs/`; secrets/trust never enter source or global trust stores. Existing upstream defaults stay unchanged outside the explicit RealityEngine TLS1.3 build.
+
+## Source and control contracts to complete
+
+For every declared asset, bind BACnet device/object/property to a stable Source identity, standard asset/function class, unit, sign/scale, precision, quality/reliability, observation and receipt clocks, epoch/sequence and freshness. Allocate Source/vector regions through existing domain/native contracts, as MQTT does; never invent allocation from an object number. Wrong/stale/unknown/overridden observations cannot silently become healthy zeroes.
+
+Agent tasks propose operations. The native gate independently checks identity, resource/party scope, revision, deadline, freshness, protection, feasibility and idempotency. Only a scoped actuator may change simulator state. Its receipt remains pending until correlated BACnet readback independently proves the expected result. Timeout or uncertain completion requires reconciliation, not blind retries. No agent can sign its own operating authority or waive acceptance.
+
+The initial signed-harness test does **not** exercise real MCP/A2A dispatch or PE Source ingestion. Those remain explicit BNS07/BNS11 work. The first plant model does not implement complete EV/EVSE, HVAC/thermal, inverter/transformer, island/black-start, scheduling or protection dynamics. Complete these per-asset models, applicable class/property mappings, independent numerical oracles and operations before claiming full behind-meter simulation. A generic Analog Input is only a point representation, not a standards-class implementation.
+
+## Universe usage
+
+From RealityEngine_CI:
+
+```bash
+RE_FREE_PORTS=true ./startUniverse.sh --engines=cpp:1,lsp:1,scala:1 --bacnet --dry-run
+# Optional configured specialist control endpoint, with explicit CA/client identities:
+RE_FREE_PORTS=true ./startUniverse.sh --engines=cpp:1,lsp:1,scala:1 --bacnet --bacnet-url=https://HOST:PORT/mcp
+```
+
+`--bacnet` without a running endpoint registers the provider's selection and reports REGISTERED_NOT_RUNNING; it does not advertise false readiness or allocate Sources. `--bacnet-repo=PATH` overrides either checkout spelling. `--no-bacnet` opts out. The optional control endpoint is capability-probed before attachment and published in the instance registry only after that probe. The provider is externally owned, like the MQTT broker: universe teardown does not kill it or delete its data. Full provider lifecycle, source collection, native delivery and governed actuation remain workplan requirements.
+
+See [the V0.0.4 roadmap](../../doc/realityengine_v0_0_4_roadmap.md) and [machine-readable backlog](roadmap.json). Component execution is separate from BSAC fork qualification and Energy AC01–AC43 admission. All hardware remains simulated.

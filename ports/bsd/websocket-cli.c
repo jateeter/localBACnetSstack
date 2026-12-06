@@ -13,6 +13,9 @@
 #include "bacnet/datalink/bsc/websocket.h"
 #include "bacnet/basic/sys/debug.h"
 #include "websocket-global.h"
+#if defined(RE_BACNET_SC_TLS13_ONLY) && !defined(LWS_WITH_MBEDTLS)
+#include <openssl/ssl.h>
+#endif
 
 #undef DEBUG_PRINTF
 #if DEBUG_WEBSOCKET_CLIENT
@@ -626,6 +629,11 @@ BSC_WEBSOCKET_RET bws_cli_connect(
     info.client_ssl_key_mem_len = key_size;
     info.options |= LWS_SERVER_OPTION_DO_SSL_GLOBAL_INIT;
     info.options |= LWS_SERVER_OPTION_FAIL_UPON_UNABLE_TO_BIND;
+#if defined(RE_BACNET_SC_TLS13_ONLY) && !defined(LWS_WITH_MBEDTLS)
+    /* Explicit RealityEngine TLS1.3 provider build. */
+    info.ssl_client_options_set |=
+        SSL_OP_NO_TLSv1 | SSL_OP_NO_TLSv1_1 | SSL_OP_NO_TLSv1_2;
+#endif
     info.timeout_secs = timeout_s;
     info.connect_timeout_secs = timeout_s;
 
