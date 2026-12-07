@@ -36,3 +36,47 @@ RE_FREE_PORTS=true ./startUniverse.sh --engines=cpp:1,lsp:1,scala:1 --bacnet --b
 `--bacnet` without a running endpoint registers the provider's selection and reports REGISTERED_NOT_RUNNING; it does not advertise false readiness or allocate Sources. `--bacnet-repo=PATH` overrides either checkout spelling. `--no-bacnet` opts out. The optional control endpoint is capability-probed before attachment and published in the instance registry only after that probe. The provider is externally owned, like the MQTT broker: universe teardown does not kill it or delete its data. Full provider lifecycle, source collection, native delivery and governed actuation remain workplan requirements.
 
 See [the V0.0.4 roadmap](../../doc/realityengine_v0_0_4_roadmap.md) and [machine-readable backlog](roadmap.json). Component execution is separate from BSAC fork qualification and Energy AC01–AC43 admission. All hardware remains simulated.
+
+## Native Source and MCP readback extension
+
+`source_control.py` now supplies the explicitly allocated Source adapter and the
+single-intent readback boundary. `mcp_control.py` exposes `bacnet.observe`,
+`bacnet.dispatch` and `bacnet.readback` over stateless MCP 2025-11-25 Streamable
+HTTP, with a pinned mTLS peer and validated Origin. CI injects the canonical
+transport-profile TLS context; the fork does not define a competing profile.
+See the [MCP transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+and [tool](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+contracts. These are bounded integration tools, not a complete MCP conformance claim.
+
+The CI RPM reader obtains actual values, units, reliability and out-of-service
+flags in one native BACnet/SC ReadPropertyMultiple response. The Source adapter
+requires explicit identity/cell mappings and positive scale/bias normalization;
+it refuses nonfinite, unhealthy, missing, out-of-service or out-of-envelope data.
+Raw engineering values remain in observation receipts. PE vectors are in [0,1]:
+the isolated fixture maps -10..10 kW to 0..1; this is not an activated domain
+allocation. Collector epochs, collection sequences, receipt clocks and bounded
+read duration are explicit. These are **not device event timestamps or native
+BACnet event sequence numbers**. A partial delivery failure invalidates the
+owned Source set; this is not a cross-service atomic transaction. Native Source
+TTL bounds the effect of a crashed adapter. Retirement touches only owned IDs.
+
+The agent has no authority or actuator key. A separate owner grant binds the
+exact command, pinned agent certificate, collector epoch and observation
+revision. The control boundary independently checks fresh native Source state,
+then reserves the existing energy domain's `CommandIntentStore` before asking
+the simulator's separately signed actuator to apply. The simulator checks its
+own asset, deadline, envelope and protection constraints. The MCP dispatch
+result is PENDING. Only a subsequent qualified BACnet read whose collection
+started after actuation, with matching battery and PCC values, can durably
+acknowledge the exact intent. Expected values come from trusted dispatch state,
+never from the agent. A mismatch, crash or lost reply leaves the intent consumed
+and requires reconciliation; neither reconnect nor replay re-applies it.
+
+The verified first loop uses the actual existing local C++ PE binary, explicit
+TEST_ONLY allocation, private CA, scripted MCP agent client, signed synthetic
+storage dispatch and BACnet readback. It does not exercise an LLM/A2A runtime,
+three-engine parity, accepted-domain activation, the existing operating-service
+candidate, every FSGIM asset or full plant dynamics. Reopening a PENDING intent
+allows inspection but cannot reconstruct in-memory readback context or resume
+actuation. Durable simulator recovery, broader lifetime/lease controls and real
+specialist-agent integration remain BNS07/BNS11 follow-up work.

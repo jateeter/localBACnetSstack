@@ -1,0 +1,108 @@
+{
+  "kind": "LOCAL_TEST_ONLY_NATIVE_SOURCE_MCP_READBACK_COMPONENT_EVIDENCE",
+  "date": "2026-12-06",
+  "report": {
+    "kind": "TEST_ONLY_ACTUAL_SC_NATIVE_PE_MCP_READBACK_COMPONENT",
+    "passed": true,
+    "results": [
+      {
+        "case": "ISOLATED_NATIVE_PE_TLS13_MTLS",
+        "result": "PASS",
+        "tls": {
+          "version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        }
+      },
+      {
+        "case": "EXPLICIT_SOURCES_PROVISIONED_INACTIVE",
+        "result": "PASS"
+      },
+      {
+        "case": "MCP_INITIALIZATION_DISCOVERY_OVER_MTLS",
+        "result": "PASS"
+      },
+      {
+        "case": "UNPINNED_PEER_AND_INVALID_ORIGIN_REFUSED",
+        "result": "PASS"
+      },
+      {
+        "case": "BACNET_SC_VALUES_IN_ACTUAL_NATIVE_PE_ASSEMBLY",
+        "result": "PASS",
+        "actual": [
+          0.65,
+          0.4,
+          0.5
+        ]
+      },
+      {
+        "case": "UNTRUSTED_AUTHORITY_AND_WRONG_OBSERVATION_REFUSED",
+        "result": "PASS"
+      },
+      {
+        "case": "MCP_DISPATCH_RESERVED_APPLIED_AWAITING_READBACK",
+        "result": "PASS"
+      },
+      {
+        "case": "REPLAY_AND_PRE_ACTUATION_READBACK_REFUSED",
+        "result": "PASS"
+      },
+      {
+        "case": "MISMATCHED_BACNET_READBACK_REMAINS_PENDING",
+        "result": "PASS"
+      },
+      {
+        "case": "MCP_DISPATCH_BACNET_READBACK_NATIVE_PE_ACKNOWLEDGED",
+        "result": "PASS",
+        "actual": [
+          0.5,
+          0.4,
+          0.35
+        ]
+      },
+      {
+        "case": "EXISTING_DOMAIN_INTENT_STORE_ACK_DURABLE",
+        "result": "PASS"
+      },
+      {
+        "case": "ACTUAL_NATIVE_SOURCE_TTL_EXPIRY",
+        "result": "PASS"
+      },
+      {
+        "case": "STALE_BACNET_QUALITY_FAILS_CLOSED",
+        "result": "PASS"
+      },
+      {
+        "case": "OWNED_SOURCE_RETIREMENT_VERIFIED",
+        "result": "PASS"
+      }
+    ],
+    "nativePEBinarySHA256": "df5eca32d22e0cf41e9c94c207fc134e43ae88ba7f81d19dd335f93d768197c8",
+    "nativePEBuildProvenance": "EXISTING_LOCAL_BINARY_NOT_FRESH_SOURCE_BUILD",
+    "nativePEListener": "EXISTING_NATIVE_SERVER_WILDCARD_BIND_WITH_PRIVATE_CA_MTLS",
+    "nativePEIngressVerified": true,
+    "mcpDispatchReadbackVerified": true,
+    "agentType": "SCRIPTED_MCP_CLIENT_NOT_LLM",
+    "syntheticOnly": true,
+    "threeEngineParityVerified": false,
+    "productionAllocationActivated": false,
+    "existingOperatingServiceIntegrated": false,
+    "fullBehindMeterSimulationVerified": false,
+    "domainAdmission": false
+  },
+  "initialSCComponentCasesPassed": 8,
+  "providerUnitTestsPassed": 28,
+  "sourceParserTestsPassed": 6,
+  "sourceInputs": {
+    "localBACnetSstack/integration/realityengine/source_control.py": "7f49b4b7d0fac5aa7b6c7e53f55b94382f8a0cc34b1a86b2c0b665569082b45c",
+    "localBACnetSstack/integration/realityengine/mcp_control.py": "4fd83fd7a424de663ba73a360d8e9de0175420fccdc52a752947c0ea23fd6ce7",
+    "localBACnetSstack/integration/realityengine/btm_simulator.py": "9db25fe13d8fd8836fe230e0fcf9dd74ad2a445da89d10292317f634e02379f8",
+    "RealityEngine_CI/scripts/lib/bacnet_source_client.py": "26ecd387fc693b4e9c99b45b033e40f5e4615f3ef3d5e1efed86316c43a50a6b",
+    "RealityEngine_CI/scripts/test-bacnet-source-readback.py": "70a7bfc74b42c425ca1ca670a6f70546e0af6c68df44e11f0b1cbca4f2833399",
+    "RealityEngine_CI/scripts/test-bacnet-btm.py": "d1ad766fd7dbcad4c7ce01fc0e15c29e00416d2f07fb625861f7967cbf9238db",
+    "RealityEngine_Machines/machine_factory/domains/energyInfrastructure/tools/command_intent_store.py": "45f9e537ec5f69417712ff17c22197fb9aa1cd10414baedf653c0f03e4f62067"
+  },
+  "reportSHA256": "d073a5f88bed53ac57a3d9264b2a60baf509cfc8822b32b1b2a648a15cd9fa45",
+  "rawReadbackReceiptSHA256": "3821f4a124d5cccd4610158f3f735486fff55e00abf24206ff59964d2fcb0557",
+  "formalAcceptancePromoted": false,
+  "domainAdmission": false
+}
