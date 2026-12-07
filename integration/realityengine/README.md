@@ -76,7 +76,27 @@ The verified first loop uses the actual existing local C++ PE binary, explicit
 TEST_ONLY allocation, private CA, scripted MCP agent client, signed synthetic
 storage dispatch and BACnet readback. It does not exercise an LLM/A2A runtime,
 three-engine parity, accepted-domain activation, the existing operating-service
-candidate, every FSGIM asset or full plant dynamics. Reopening a PENDING intent
-allows inspection but cannot reconstruct in-memory readback context or resume
-actuation. Durable simulator recovery, broader lifetime/lease controls and real
-specialist-agent integration remain BNS07/BNS11 follow-up work.
+candidate, every FSGIM asset or full plant dynamics. The optional `durable_plant.py` and `readback_recovery.py` components now
+persist committed simulated effects and trusted readback context. They reuse the
+actual energy-domain intent store. Reopening never dispatches: a matching
+committed receipt and exact original pending grant permit only a new observation
+and acknowledgement. Missing or changed state fails closed; unapplied reservations
+still require explicit owner reconciliation. This is software simulation recovery,
+not a distributed transaction over physical equipment.
+
+`provisioning.py` validates an explicit two-device/five-point manifest. Source
+ownership recovery requires the persisted creation configuration and pinned PE
+identity in `source_enrollment.py`; names alone confer no ownership. Fleet
+qualification and retirement preserve foreign Sources. The current scope remains
+reduced-order load/PV/storage, not every declared asset class or operating mode.
+
+The CI managed-service fixture verifies process SIGKILL after committed storage
+actuation, Source enrollment recovery, fresh native readback, unchanged applied
+receipt and owned retirement. Its separate topology fixture covers owned native
+child cleanup, including supervisor death during initialization. Canonical TLS
+profile and CRL enforcement apply to the explicit RealityEngine build on both
+BSD and Linux source paths; Linux execution remains to be qualified.
+
+Full crash-boundary coverage, native universe lifecycle wiring, broader asset
+models, fresh-source all-engine proof, and real specialist integration remain
+BNS07/BNS11 follow-up work. Formal BSAC cases and admission remain unchanged.

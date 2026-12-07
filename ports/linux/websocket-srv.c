@@ -7,6 +7,7 @@
  */
 #define _GNU_SOURCE
 #include <libwebsockets.h>
+#include "../posix/realityengine-tls.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -421,6 +422,11 @@ static int bws_srv_websocket_event(
     switch (reason) {
 #if !defined(LWS_WITH_MBEDTLS)
         case LWS_CALLBACK_OPENSSL_LOAD_EXTRA_SERVER_VERIFY_CERTS: {
+#if defined(RE_BACNET_SC_TLS13_ONLY)
+            if (!realityengine_tls_profile((SSL_CTX *)user)) {
+                return -1;
+            }
+#endif
             if (!bws_srv_load_ca_certs((SSL_CTX *)user, ctx)) {
                 DEBUG_PRINTF("bws_srv_websocket_event() failed to load "
                              "CA certificate(s)\n");

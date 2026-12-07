@@ -19,6 +19,7 @@
 #include "bacnet/basic/sys/filename.h"
 #include "bacnet/basic/sys/mstimer.h"
 #include "bacnet/datalink/datalink.h"
+#include "../../ports/posix/realityengine-parent.h"
 /* include the device object */
 #include "bacnet/basic/object/device.h"
 #if defined(BAC_UCI)
@@ -135,6 +136,11 @@ int main(int argc, char *argv[])
 
     filename = filename_remove_path(argv[0]);
     argi = 0;
+#if defined(RE_BACNET_SC_TLS13_ONLY)
+    if (!realityengine_parent_watch()) {
+        return 2;
+    }
+#endif
     if ((argc >= 2) && (strcmp(argv[1], "--help") == 0)) {
         print_usage(filename);
         print_help(filename);
@@ -206,6 +212,12 @@ int main(int argc, char *argv[])
     mstimer_set(&datalink_timer, 1000);
     /* loop forever */
     for (;;) {
+#if defined(RE_BACNET_SC_TLS13_ONLY)
+        if (!realityengine_parent_alive()) {
+            fprintf(stderr, "BACnet supervisor owner is no longer present\n");
+            return 2;
+        }
+#endif
         /* input */
         pdu_len =
             datalink_receive(&src, &Rx_Buf[0], MAX_MPDU, delay_milliseconds);

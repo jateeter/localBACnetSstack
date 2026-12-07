@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "SYNTHETIC_BACNET_PROVIDER_MANIFEST",
+  "runId": "synthetic.bacnet.facility",
+  "syntheticOnly": true,
+  "domainAdmission": false,
+  "vectorDimension": 16,
+  "ttlMs": 5000,
+  "maxReadMs": 15000,
+  "stepMs": 100,
+  "hub": {
+    "deviceInstance": 3900010,
+    "peerName": "hub"
+  },
+  "devices": [
+    {
+      "id": "facility",
+      "deviceInstance": 3900011,
+      "peerName": "facility",
+      "points": [
+        {
+          "instance": 1,
+          "assetId": "pcc",
+          "property": "net_import_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.facility.pcc.net_import_kw",
+          "offset": 0,
+          "scale": ".05",
+          "bias": ".5"
+        },
+        {
+          "instance": 2,
+          "assetId": "load",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.facility.load.active_power_kw",
+          "offset": 1,
+          "scale": ".05",
+          "bias": ".5"
+        }
+      ]
+    },
+    {
+      "id": "der",
+      "deviceInstance": 3900012,
+      "peerName": "der",
+      "points": [
+        {
+          "instance": 1,
+          "assetId": "pv",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.facility.pv.active_power_kw",
+          "offset": 2,
+          "scale": ".05",
+          "bias": ".5"
+        },
+        {
+          "instance": 2,
+          "assetId": "battery",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.facility.battery.active_power_kw",
+          "offset": 3,
+          "scale": ".05",
+          "bias": ".5"
+        },
+        {
+          "instance": 3,
+          "assetId": "battery",
+          "property": "soc_fraction",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.facility.battery.soc_fraction",
+          "offset": 4,
+          "scale": "1",
+          "bias": "0"
+        }
+      ]
+    }
+  ],
+  "plant": {
+    "runId": "synthetic.bacnet.facility",
+    "syntheticOnly": true,
+    "assets": [
+      {
+        "id": "pcc",
+        "kind": "pcc"
+      },
+      {
+        "id": "load",
+        "kind": "critical_load",
+        "parameters": {
+          "rated_kw": "5"
+        }
+      },
+      {
+        "id": "pv",
+        "kind": "pv",
+        "parameters": {
+          "rated_kw": "2"
+        }
+      },
+      {
+        "id": "battery",
+        "kind": "storage",
+        "parameters": {
+          "rated_kw": "4",
+          "capacity_kwh": "10",
+          "stored_kwh": "5"
+        }
+      },
+      {
+        "id": "breaker",
+        "kind": "breaker"
+      },
+      {
+        "id": "protection",
+        "kind": "protection"
+      }
+    ]
+  }
+}

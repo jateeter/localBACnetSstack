@@ -7,6 +7,7 @@
  */
 #define _GNU_SOURCE
 #include <libwebsockets.h>
+#include "../posix/realityengine-tls.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -237,6 +238,17 @@ static int bws_cli_websocket_event(
         reason, user, in);
 
     switch (reason) {
+#if defined(RE_BACNET_SC_TLS13_ONLY) && !defined(LWS_WITH_MBEDTLS)
+        case LWS_CALLBACK_OPENSSL_LOAD_EXTRA_CLIENT_VERIFY_CERTS: {
+            if (!realityengine_tls_profile((SSL_CTX *)user)) {
+                /* lws ignores this callback return; local profile failure
+                   must not continue with default TLS policy. */
+                fprintf(stderr, "Canonical BACnet TLS profile/CRL failed\n");
+                exit(2);
+            }
+            break;
+        }
+#endif
         case LWS_CALLBACK_CLIENT_ESTABLISHED: {
             pthread_mutex_lock(&bws_cli_mutex);
             h = bws_cli_find_connnection(wsi);
