@@ -121,3 +121,15 @@ transport evidence. Do not begin with generic demo startup on a shared network.
 [The provider contract](../integration/realityengine/README.md) governs current implementation. BACnet is the behind-the-meter simulated plant and Source provider; governed agentic dispatch supplies operational actuation, followed by BACnet readback. This is not merely an MCP endpoint or a read-only data simulator. BNS11 adds the actual native Source/agentic actuation loop; BNS12 requires every applicable FSGIM behind-meter asset and operation, and BNS10 now depends on both. Component results do not close BSAC or Energy cases. The isolated SC toolchain was explicitly approved; no global installation/trust changes were made.
 
 BSAC13 requires actual native Source ingestion and governed agentic operational actuation with BACnet readback. BSAC14 requires complete applicable behind-meter asset/function/operation simulation coverage. Both are NOT_RUN; initial eight-case SC component evidence does not close them.
+
+### Native Source / scripted MCP readback component, 6 December 2026
+
+BNS07 and BNS11 are IN_PROGRESS. Fourteen integrated cases now pass for actual
+SC ReadPropertyMultiple → explicitly normalized native C++ PE Sources → signed
+scripted MCP dispatch → independent simulator actuator → fresh BACnet readback
+→ existing domain durable intent acknowledgement. The eight initial SC cases
+also pass in the same isolated run; provider unit tests pass 28/28. The retained
+`integration/realityengine/source-readback-evidence.json` records source digests
+and explicit limitations. The full required-engine/follower lane, real LLM/A2A
+agent, durable plant recovery, accepted allocation and existing operating-service
+integration remain unqualified. BSAC13/14 and Energy cases remain unchanged.

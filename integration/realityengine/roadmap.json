@@ -99,7 +99,7 @@
     {
       "id": "BNS07",
       "title": "RealityEngine Source and CI integration",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "BNS06"
       ],
@@ -107,7 +107,8 @@
         "reviewed cross-repo contracts",
         "actual native/PE ingestion",
         "required follower evidence"
-      ]
+      ],
+      "componentEvidence": "Actual isolated SC RPM to C++ PE Sources and scripted MCP signed dispatch/readback; TEST_ONLY allocation. Full runtime/agent/operating-service qualification pending."
     },
     {
       "id": "BNS08",
@@ -153,7 +154,7 @@
     {
       "id": "BNS11",
       "title": "Native BACnet Sources and governed agentic operational actuation loop",
-      "status": "PLANNED",
+      "status": "IN_PROGRESS",
       "dependsOn": [
         "BNS06",
         "BNS07",
@@ -163,7 +164,8 @@
         "Actual BACnet/SC observations provision and update authorized native Sources with proper units/quality/freshness/epochs",
         "Actual MCP/A2A agentic dispatch traverses independent native authority and safety gate",
         "Authorized simulator changes correlate with BACnet readback; denial, timeout, replay, restart and uncertain completion retain zero unauthorized writes and reconciliation"
-      ]
+      ],
+      "componentEvidence": "Actual isolated SC RPM to C++ PE Sources and scripted MCP signed dispatch/readback; TEST_ONLY allocation. Full runtime/agent/operating-service qualification pending."
     },
     {
       "id": "BNS12",
