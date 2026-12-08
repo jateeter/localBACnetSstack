@@ -155,3 +155,5 @@ class qualification and domain admission remain separate work. Formal FSGIM text
 is not a prerequisite for this nominal surrogate implementation.
 
 For a battery linked to an inverter, battery `loss_kw` is the complete chemical-to-AC (or AC-to-chemical) path rollup; inverter `loss_kw` is only its converter detail. These overlapping scopes must not be added. A hand-derived linked-path test distinguishes both loss values in charge and discharge.
+
+The source-pinned final model/native results and converter follow-up are published in `all-asset-model-evidence.json`; the original sixteen-kind qualification and retained freshness/concurrency failures live in CI `docs/handoffs/energy-infrastructure/bacnet-all-asset-model-evidence.json`.
