@@ -73,6 +73,13 @@ class DurablePlantTests(unittest.TestCase):
             db.execute("UPDATE state SET value='{}'");db.commit()
         with self.assertRaises(ValueError):self.store.observe()
 
+    def test_changed_journal_mode_refuses_without_automatic_reconfiguration(self):
+        with closing(sqlite3.connect(self.store.path)) as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode=DELETE').fetchone()[0],'delete')
+        with self.assertRaises(ValueError):self.store.observe()
+        with closing(sqlite3.connect(self.store.path)) as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode').fetchone()[0],'delete')
+
     def test_missing_database_is_not_reseeded(self):
         missing=Path(self.temp.name)/'missing';missing.mkdir(mode=0o700)
         with self.assertRaises(FileNotFoundError):DurablePlant(missing,self.manifest,self.owner,clock_ms=lambda:100)

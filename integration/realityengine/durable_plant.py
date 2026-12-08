@@ -13,11 +13,12 @@ from pathlib import Path
 import sqlite3
 import stat
 import time
+import threading
 import uuid
 from btm_simulator import Plant,canonical
 from provisioning import validate_manifest,manifest_sha256
 
-MODEL_SHA=hashlib.sha256((Path(__file__).parent/'btm_simulator.py').read_bytes()+Path(__file__).read_bytes()).hexdigest()
+MODEL_SHA=hashlib.sha256((Path(__file__).parent/'btm_simulator.py').read_bytes()+(Path(__file__).parent/'asset_models.py').read_bytes()+Path(__file__).read_bytes()).hexdigest()
 DECIMALS=('import_kwh','export_kwh','grid_kw')
 MAX_STATE=1048576
 
@@ -51,10 +52,25 @@ def private_file(path):
             or info.st_mode&0o077):raise ValueError('Private regular simulation store required')
 
 
+class _SerializedConnection(sqlite3.Connection):
+    """Hold this store object's local lock until explicit connection close.
+
+    This serializes local transactions, without replay, SQLite busy retries or
+    relaxing inter-process ownership. All existing callers use closing().
+    """
+    def close(self):
+        try:super().close()
+        finally:
+            lock=getattr(self,'_owner_lock',None)
+            if lock is not None:self._owner_lock=None;lock.release()
+
+
 class DurablePlant:
     def __init__(self,directory,manifest,owner_id,*,create=False,clock_ms=None):
         self.manifest=validate_manifest(manifest)
         self.owner_id=str(uuid.UUID(owner_id));self.manifest_sha=manifest_sha256(self.manifest)
+        self._db_lock=threading.RLock()
+        self._initializing=create
         self.root=Path(directory).absolute();self.clock_ms=clock_ms or (lambda:int(time.time()*1000))
         if self.root.is_symlink():raise ValueError('Simulation state cannot be a symlink')
         if create:self.root.mkdir(mode=0o700,parents=False,exist_ok=False)
@@ -74,6 +90,7 @@ class DurablePlant:
                 db.execute('INSERT INTO state VALUES(1,0,?,?)',(raw,hashlib.sha256(raw.encode()).hexdigest()))
                 db.execute('CREATE TABLE applied (intent TEXT PRIMARY KEY, command TEXT NOT NULL, sha TEXT NOT NULL, receipt TEXT NOT NULL, receipt_sha TEXT NOT NULL, revision INTEGER NOT NULL, applied_utc_ms INTEGER NOT NULL)')
                 db.commit()
+        self._initializing=False
         private_file(self.path);self.observe()
 
     def _now(self):
@@ -83,9 +100,21 @@ class DurablePlant:
 
     def _connect(self):
         private_file(self.path)
-        db=sqlite3.connect(self.path.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=0)
-        db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA synchronous=FULL')
-        return db
+        self._db_lock.acquire()
+        try:db=sqlite3.connect(self.path.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=0,factory=_SerializedConnection)
+        except BaseException:
+            self._db_lock.release();raise
+        db._owner_lock=self._db_lock
+        try:
+            # Setting journal_mode on every read takes an unnecessary write
+            # lock and prevents independent device readers from coexisting.
+            if db.execute('PRAGMA journal_mode').fetchone()[0]!='wal':
+                if not self._initializing:raise ValueError('Existing simulation journal mode changed')
+                db.execute('PRAGMA journal_mode=WAL')
+            db.execute('PRAGMA synchronous=FULL')
+            return db
+        except BaseException:
+            db.close();raise
 
     def _load(self,db):
         binding=db.execute('SELECT owner,manifest,model,high_water FROM binding WHERE id=1').fetchone()

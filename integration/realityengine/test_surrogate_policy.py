@@ -9,7 +9,7 @@ from surrogate_policy import ROOT,verify
 class SurrogatePolicyTests(unittest.TestCase):
     def fixture(self):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);root=Path(temp.name)
-        for rel in ['integration/realityengine/fsgim-surrogate-policy.json','src/bacnet/bacenum.h']:
+        for rel in ['integration/realityengine/fsgim-surrogate-policy.json','src/bacnet/bacenum.h','integration/realityengine/asset-model-contract.json','integration/realityengine/btm_simulator.py','integration/realityengine/asset_models.py']:
             p=root/rel;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,p)
         return root
 

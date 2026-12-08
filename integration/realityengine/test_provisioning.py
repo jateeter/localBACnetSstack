@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from decimal import Decimal
 import unittest
+import threading
+import time
 from provisioning import validate_manifest, manifest_sha256, source_mapping, device_rows, SourceFleet
 from btm_simulator import Plant
 from test_source_control import PE
@@ -67,6 +69,19 @@ class ProvisioningTests(unittest.TestCase):
         fleet=SourceFleet(self.manifest,{d['id']:lambda *args:{} for d in self.manifest['devices']},pe)
         with self.assertRaises(ValueError): fleet.provision()
         fleet.retire();self.assertEqual(set(pe.sources),{'foreign'})
+
+    def test_independent_device_collection_is_concurrent_and_failure_joins_before_invalidation(self):
+        pe=PE();barrier=threading.Barrier(2);finished=threading.Event();failed=[False]
+        def reader(device,points):
+            barrier.wait(timeout=2)
+            if device==self.manifest['devices'][0]['deviceInstance'] and failed[0]:raise OSError('member failure')
+            if failed[0]:time.sleep(.02);finished.set()
+            return {p['instance']:{'value':'0.5' if p['unit']=='1' else '2','units':p['bacnetUnits'],'reliability':'no-fault-detected','outOfService':False} for p in points}
+        fleet=SourceFleet(self.manifest,{d['id']:reader for d in self.manifest['devices']},pe);fleet.provision();fleet.collect()
+        failed[0]=True
+        with self.assertRaises(OSError):fleet.collect()
+        self.assertTrue(finished.is_set());self.assertIsNone(fleet.latest)
+        self.assertTrue(all(not s['active'] for s in pe.sources.values()))
 
     def test_unqualified_snapshot_becomes_bad_bacnet_quality(self):
         x=validate_manifest(self.manifest);p=Plant(x['plant']);s=p.step(100)

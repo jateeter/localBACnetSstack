@@ -25,6 +25,13 @@ def verify(root=ROOT):
     covered=[kind for row in families for kind in row['simulatorKinds']]
     if set(covered)!=KINDS or len(covered)!=len(KINDS):raise ValueError('Every implemented simulator kind needs one surrogate disposition')
     if any(x['fullFamilyQualified'] is not False for x in families):raise ValueError('Coverage policy is not execution qualification')
+    if 'modelContract' in policy:
+        contract_path=root/policy['modelContract']['path']
+        if hashlib.sha256(contract_path.read_bytes()).hexdigest()!=policy['modelContract']['sha256']:raise ValueError('Model contract changed')
+        contract=json.loads(contract_path.read_text())
+        if {x['kind'] for x in contract['templates']}!=KINDS or any(x['fullStandardsClassQualified'] for x in contract['templates']):raise ValueError('Model scope differs')
+        for name,pin in contract['modelSourceSHA256'].items():
+            if hashlib.sha256((root/'integration/realityengine'/name).read_bytes()).hexdigest()!=pin:raise ValueError('Model implementation changed')
     return {'result':'PASS','surrogateFamilies':len(families),'simulatorKinds':len(covered),
             'formalFsgimRequired':False,'formalEquivalenceClaimed':False,'fullCoverageQualified':False}
 

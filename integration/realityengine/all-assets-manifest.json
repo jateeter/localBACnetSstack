@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "SYNTHETIC_BACNET_PROVIDER_MANIFEST",
+  "runId": "synthetic.bacnet.allassets",
+  "syntheticOnly": true,
+  "domainAdmission": false,
+  "vectorDimension": 128,
+  "ttlMs": 5000,
+  "maxReadMs": 25000,
+  "stepMs": 1000,
+  "hub": {
+    "deviceInstance": 3910000,
+    "peerName": "all-assets-hub"
+  },
+  "devices": [
+    {
+      "id": "assets-0",
+      "deviceInstance": 3910001,
+      "peerName": "assets-0",
+      "points": [
+        {
+          "instance": 1,
+          "assetId": "pcc",
+          "property": "net_import_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.pcc.net_import_kw",
+          "offset": 0,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 2,
+          "assetId": "pcc",
+          "property": "import_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.pcc.import_kwh",
+          "offset": 1,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 3,
+          "assetId": "pcc",
+          "property": "export_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.pcc.export_kwh",
+          "offset": 2,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 4,
+          "assetId": "pcc",
+          "property": "unserved_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.pcc.unserved_kw",
+          "offset": 3,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 5,
+          "assetId": "meter",
+          "property": "net_import_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.meter.net_import_kw",
+          "offset": 4,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 6,
+          "assetId": "meter",
+          "property": "import_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.meter.import_kwh",
+          "offset": 5,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 7,
+          "assetId": "meter",
+          "property": "export_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.meter.export_kwh",
+          "offset": 6,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 8,
+          "assetId": "critical",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.critical.active_power_kw",
+          "offset": 7,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 9,
+          "assetId": "critical",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.critical.loss_kw",
+          "offset": 8,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 10,
+          "assetId": "flexible",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.flexible.active_power_kw",
+          "offset": 9,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 11,
+          "assetId": "flexible",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.flexible.loss_kw",
+          "offset": 10,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 12,
+          "assetId": "pv",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.pv.active_power_kw",
+          "offset": 11,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 13,
+          "assetId": "pv",
+          "property": "limit_fraction",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.pv.limit_fraction",
+          "offset": 12,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 14,
+          "assetId": "pv",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.pv.loss_kw",
+          "offset": 13,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 15,
+          "assetId": "pv",
+          "property": "available_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.pv.available_power_kw",
+          "offset": 14,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 16,
+          "assetId": "pv",
+          "property": "curtailed_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.pv.curtailed_kw",
+          "offset": 15,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 17,
+          "assetId": "inverter",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.inverter.active_power_kw",
+          "offset": 16,
+          "scale": ".001",
+          "bias": ".5"
+        }
+      ]
+    },
+    {
+      "id": "assets-1",
+      "deviceInstance": 3910002,
+      "peerName": "assets-1",
+      "points": [
+        {
+          "instance": 18,
+          "assetId": "inverter",
+          "property": "enabled",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.inverter.enabled",
+          "offset": 17,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 19,
+          "assetId": "inverter",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.inverter.loss_kw",
+          "offset": 18,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 20,
+          "assetId": "battery",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.battery.active_power_kw",
+          "offset": 19,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 21,
+          "assetId": "battery",
+          "property": "stored_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.battery.stored_kwh",
+          "offset": 20,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 22,
+          "assetId": "battery",
+          "property": "soc_fraction",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.battery.soc_fraction",
+          "offset": 21,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 23,
+          "assetId": "battery",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.battery.loss_kw",
+          "offset": 22,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 24,
+          "assetId": "ev",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.ev.active_power_kw",
+          "offset": 23,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 25,
+          "assetId": "ev",
+          "property": "connected",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.ev.connected",
+          "offset": 24,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 26,
+          "assetId": "ev",
+          "property": "stored_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.ev.stored_kwh",
+          "offset": 25,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 27,
+          "assetId": "ev",
+          "property": "soc_fraction",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.ev.soc_fraction",
+          "offset": 26,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 28,
+          "assetId": "evse",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.evse.active_power_kw",
+          "offset": 27,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 29,
+          "assetId": "evse",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.evse.loss_kw",
+          "offset": 28,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 30,
+          "assetId": "hvac",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.hvac.active_power_kw",
+          "offset": 29,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 31,
+          "assetId": "hvac",
+          "property": "temperature_degC",
+          "unit": "degC",
+          "sourceId": "synthetic.bacnet.allassets.hvac.temperature_degC",
+          "offset": 30,
+          "scale": ".01",
+          "bias": ".5"
+        },
+        {
+          "instance": 32,
+          "assetId": "hvac",
+          "property": "thermal_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.hvac.thermal_power_kw",
+          "offset": 31,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 33,
+          "assetId": "hvac",
+          "property": "thermal_loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.hvac.thermal_loss_kw",
+          "offset": 32,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 34,
+          "assetId": "hvac",
+          "property": "ambient_exchange_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.hvac.ambient_exchange_kw",
+          "offset": 33,
+          "scale": ".001",
+          "bias": ".5"
+        }
+      ]
+    },
+    {
+      "id": "assets-2",
+      "deviceInstance": 3910003,
+      "peerName": "assets-2",
+      "points": [
+        {
+          "instance": 35,
+          "assetId": "hvac",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.hvac.loss_kw",
+          "offset": 34,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 36,
+          "assetId": "thermal",
+          "property": "active_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.thermal.active_power_kw",
+          "offset": 35,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 37,
+          "assetId": "thermal",
+          "property": "stored_kwh",
+          "unit": "kWh",
+          "sourceId": "synthetic.bacnet.allassets.thermal.stored_kwh",
+          "offset": 36,
+          "scale": ".001",
+          "bias": "0"
+        },
+        {
+          "instance": 38,
+          "assetId": "thermal",
+          "property": "soc_fraction",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.thermal.soc_fraction",
+          "offset": 37,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 39,
+          "assetId": "thermal",
+          "property": "thermal_power_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.thermal.thermal_power_kw",
+          "offset": 38,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 40,
+          "assetId": "thermal",
+          "property": "thermal_loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.thermal.thermal_loss_kw",
+          "offset": 39,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 41,
+          "assetId": "thermal",
+          "property": "ambient_exchange_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.thermal.ambient_exchange_kw",
+          "offset": 40,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 42,
+          "assetId": "thermal",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.thermal.loss_kw",
+          "offset": 41,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 43,
+          "assetId": "transformer",
+          "property": "net_import_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.transformer.net_import_kw",
+          "offset": 42,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 44,
+          "assetId": "transformer",
+          "property": "loss_kw",
+          "unit": "kW",
+          "sourceId": "synthetic.bacnet.allassets.transformer.loss_kw",
+          "offset": 43,
+          "scale": ".001",
+          "bias": ".5"
+        },
+        {
+          "instance": 45,
+          "assetId": "breaker",
+          "property": "closed",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.breaker.closed",
+          "offset": 44,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 46,
+          "assetId": "protection",
+          "property": "tripped",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.protection.tripped",
+          "offset": 45,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 47,
+          "assetId": "controller",
+          "property": "dispatch_sequence",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.controller.dispatch_sequence",
+          "offset": 46,
+          "scale": ".00000001",
+          "bias": "0"
+        },
+        {
+          "instance": 48,
+          "assetId": "controller",
+          "property": "schedule_fraction",
+          "unit": "1",
+          "sourceId": "synthetic.bacnet.allassets.controller.schedule_fraction",
+          "offset": 47,
+          "scale": "1",
+          "bias": "0"
+        },
+        {
+          "instance": 49,
+          "assetId": "clock",
+          "property": "logical_time_s",
+          "unit": "s",
+          "sourceId": "synthetic.bacnet.allassets.clock.logical_time_s",
+          "offset": 48,
+          "scale": ".00000001",
+          "bias": "0"
+        }
+      ]
+    }
+  ],
+  "plant": {
+    "runId": "synthetic.bacnet.allassets",
+    "syntheticOnly": true,
+    "assets": [
+      {
+        "id": "pcc",
+        "kind": "pcc"
+      },
+      {
+        "id": "meter",
+        "kind": "meter"
+      },
+      {
+        "id": "critical",
+        "kind": "critical_load",
+        "parameters": {
+          "rated_kw": "5"
+        }
+      },
+      {
+        "id": "flexible",
+        "kind": "flexible_load",
+        "parameters": {
+          "rated_kw": "2"
+        }
+      },
+      {
+        "id": "pv",
+        "kind": "pv",
+        "inverterId": "inverter",
+        "parameters": {
+          "rated_kw": "4"
+        }
+      },
+      {
+        "id": "inverter",
+        "kind": "inverter",
+        "parameters": {
+          "rated_kw": "4",
+          "efficiency": "0.95"
+        }
+      },
+      {
+        "id": "battery",
+        "kind": "storage",
+        "parameters": {
+          "rated_kw": "4",
+          "capacity_kwh": "10",
+          "stored_kwh": "5",
+          "charge_efficiency": "0.9",
+          "discharge_efficiency": "0.8"
+        }
+      },
+      {
+        "id": "ev",
+        "kind": "ev",
+        "parameters": {
+          "capacity_kwh": "40",
+          "stored_kwh": "20"
+        }
+      },
+      {
+        "id": "evse",
+        "kind": "evse",
+        "evId": "ev",
+        "parameters": {
+          "rated_kw": "3",
+          "charge_efficiency": "0.9"
+        }
+      },
+      {
+        "id": "hvac",
+        "kind": "hvac",
+        "parameters": {
+          "rated_kw": "2",
+          "cop": "3",
+          "thermal_capacity_kwh_per_degC": "2",
+          "ambient_degC": "15",
+          "initial_degC": "20",
+          "min_degC": "10",
+          "max_degC": "30",
+          "ua_kw_per_degC": "0.1"
+        }
+      },
+      {
+        "id": "thermal",
+        "kind": "thermal_storage",
+        "parameters": {
+          "rated_kw": "3",
+          "capacity_kwh": "10",
+          "stored_kwh": "5",
+          "charge_cop": "2",
+          "standing_loss_per_hour": "0.01"
+        }
+      },
+      {
+        "id": "transformer",
+        "kind": "transformer",
+        "parameters": {
+          "rated_kw": "50",
+          "no_load_loss_kw": "0.05",
+          "resistance_loss_fraction": "0.02"
+        }
+      },
+      {
+        "id": "breaker",
+        "kind": "breaker"
+      },
+      {
+        "id": "protection",
+        "kind": "protection",
+        "parameters": {
+          "trip_kw": "40"
+        }
+      },
+      {
+        "id": "controller",
+        "kind": "controller",
+        "controlledAssetId": "flexible",
+        "parameters": {
+          "period_ms": "60000"
+        },
+        "schedule": [
+          {
+            "startMs": 0,
+            "endMs": 30000,
+            "fraction": "1"
+          },
+          {
+            "startMs": 30000,
+            "endMs": 60000,
+            "fraction": "0.5"
+          }
+        ]
+      },
+      {
+        "id": "clock",
+        "kind": "clock"
+      }
+    ]
+  }
+}

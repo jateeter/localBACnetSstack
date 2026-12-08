@@ -1,0 +1,474 @@
+{
+  "kind": "NOMINAL_REDUCED_ORDER_ALL_ASSET_MODEL_CONTRACT",
+  "workingAuthority": "BACNET_AS_FSGIM_SURROGATE",
+  "formalFsgimTextRequired": false,
+  "formalEquivalenceClaimed": false,
+  "nominalModelKinds": 16,
+  "nativeObjectSurface": "READ_ONLY_ANALOG_INPUT_WITH_EXPLICIT_SEMANTICS_NOT_NATIVE_SCHEDULE_OR_OUTPUT_OBJECT_QUALIFICATION",
+  "modelSourceSHA256": {
+    "btm_simulator.py": "9e705d6fbd858201297c811a2c6c8c49d692e066362cd75b6abb34122fbc7c3d",
+    "asset_models.py": "07aa95cf49849813a281719772d22e8ee9cfe305727f566cc0103a72b70a0a48"
+  },
+  "templates": [
+    {
+      "kind": "pcc",
+      "assetId": "pcc",
+      "signedOperations": [],
+      "parameters": {},
+      "relationships": {},
+      "observations": [
+        {
+          "property": "net_import_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "import_kwh",
+          "unit": "kWh"
+        },
+        {
+          "property": "export_kwh",
+          "unit": "kWh"
+        },
+        {
+          "property": "unserved_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "P_grid=sum(asset AC powers)+transformer loss; directional kWh=integral(max(+/-P_grid,0))",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "meter",
+      "assetId": "meter",
+      "signedOperations": [],
+      "parameters": {},
+      "relationships": {},
+      "observations": [
+        {
+          "property": "net_import_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "import_kwh",
+          "unit": "kWh"
+        },
+        {
+          "property": "export_kwh",
+          "unit": "kWh"
+        }
+      ],
+      "modelEquation": "Facility PCC directional counters; does not double count as electrical demand",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "critical_load",
+      "assetId": "critical",
+      "signedOperations": [],
+      "parameters": {
+        "rated_kw": "5"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "Fixed nonnegative rated AC demand; no remotely granted shedding operation",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "flexible_load",
+      "assetId": "flexible",
+      "signedOperations": [
+        "set_load_kw"
+      ],
+      "parameters": {
+        "rated_kw": "2"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "Signed load setpoint within rating; approved profile schedule may only derate it",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "pv",
+      "assetId": "pv",
+      "signedOperations": [
+        "set_limit_fraction"
+      ],
+      "parameters": {
+        "rated_kw": "4"
+      },
+      "relationships": {
+        "inverterId": "inverter"
+      },
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "limit_fraction",
+          "unit": "1"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "available_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "curtailed_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "P_AC=-min(irradiance*rated*curtailment-limit*inverter-efficiency,inverter-rating); curtailment separate from conversion loss",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "inverter",
+      "assetId": "inverter",
+      "signedOperations": [
+        "set_enabled"
+      ],
+      "parameters": {
+        "rated_kw": "4",
+        "efficiency": "0.95"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "enabled",
+          "unit": "1"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "One explicit PV/storage link; enabled/rating/efficiency gate actual DER flow; no independent duplicate PCC demand",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "storage",
+      "assetId": "battery",
+      "signedOperations": [
+        "dispatch_kw"
+      ],
+      "parameters": {
+        "rated_kw": "4",
+        "capacity_kwh": "10",
+        "stored_kwh": "5",
+        "charge_efficiency": "0.9",
+        "discharge_efficiency": "0.8"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "stored_kwh",
+          "unit": "kWh"
+        },
+        {
+          "property": "soc_fraction",
+          "unit": "1"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "Positive dispatch discharges; delta-E=-P_discharge*dt/eta or +P_charge*eta*dt; capacity/reserve/upper-SOC clip",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "ev",
+      "assetId": "ev",
+      "signedOperations": [
+        "set_connected"
+      ],
+      "parameters": {
+        "capacity_kwh": "40",
+        "stored_kwh": "20"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "connected",
+          "unit": "1"
+        },
+        {
+          "property": "stored_kwh",
+          "unit": "kWh"
+        },
+        {
+          "property": "soc_fraction",
+          "unit": "1"
+        }
+      ],
+      "modelEquation": "Unique explicit EVSE supplies delta-E=P_EVSE*eta*dt up to target SOC; disconnected EV takes zero charge",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "evse",
+      "assetId": "evse",
+      "signedOperations": [
+        "set_charge_kw"
+      ],
+      "parameters": {
+        "rated_kw": "3",
+        "charge_efficiency": "0.9"
+      },
+      "relationships": {
+        "evId": "ev"
+      },
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "AC charge demand clipped by charger rating, EV connection and remaining target capacity; losses=P_AC*(1-eta)",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "hvac",
+      "assetId": "hvac",
+      "signedOperations": [
+        "set_load_kw"
+      ],
+      "parameters": {
+        "rated_kw": "2",
+        "cop": "3",
+        "thermal_capacity_kwh_per_degC": "2",
+        "ambient_degC": "15",
+        "initial_degC": "20",
+        "min_degC": "10",
+        "max_degC": "30",
+        "ua_kw_per_degC": "0.1"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "temperature_degC",
+          "unit": "degC"
+        },
+        {
+          "property": "thermal_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "thermal_loss_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "ambient_exchange_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "Heating/cooling: delta-T=(direction*COP*P_AC-UA*(T-T_ambient))*dt/C; thermal bounds and dt*UA/C<=1",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "thermal_storage",
+      "assetId": "thermal",
+      "signedOperations": [
+        "dispatch_kw"
+      ],
+      "parameters": {
+        "rated_kw": "3",
+        "capacity_kwh": "10",
+        "stored_kwh": "5",
+        "charge_cop": "2",
+        "standing_loss_per_hour": "0.01"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "active_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "stored_kwh",
+          "unit": "kWh"
+        },
+        {
+          "property": "soc_fraction",
+          "unit": "1"
+        },
+        {
+          "property": "thermal_power_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "thermal_loss_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "ambient_exchange_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "Thermal standing loss=E*loss-rate; signed thermal dispatch clips energy/capacity; charging P_AC=P_thermal/COP; passive loss continues while disconnected",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "transformer",
+      "assetId": "transformer",
+      "signedOperations": [],
+      "parameters": {
+        "rated_kw": "50",
+        "no_load_loss_kw": "0.05",
+        "resistance_loss_fraction": "0.02"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "net_import_kw",
+          "unit": "kW"
+        },
+        {
+          "property": "loss_kw",
+          "unit": "kW"
+        }
+      ],
+      "modelEquation": "One series transformer; loss=P_facility^2/rated*resistance-loss-fraction+no-load-loss; same loss adds to import or reduces export",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "breaker",
+      "assetId": "breaker",
+      "signedOperations": [
+        "set_closed"
+      ],
+      "parameters": {},
+      "relationships": {},
+      "observations": [
+        {
+          "property": "closed",
+          "unit": "1"
+        }
+      ],
+      "modelEquation": "Signed binary contact gates the entire modeled bus; no reclosure synchronization or contact independence claim",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "protection",
+      "assetId": "protection",
+      "signedOperations": [],
+      "parameters": {
+        "trip_kw": "40"
+      },
+      "relationships": {},
+      "observations": [
+        {
+          "property": "tripped",
+          "unit": "1"
+        }
+      ],
+      "modelEquation": "Optional absolute PCC kW threshold latches trip; all subsequent commands refused; no automatic reset or relay coordination claim",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "controller",
+      "assetId": "controller",
+      "signedOperations": [],
+      "parameters": {
+        "period_ms": "60000"
+      },
+      "relationships": {
+        "controlledAssetId": "flexible"
+      },
+      "observations": [
+        {
+          "property": "dispatch_sequence",
+          "unit": "1"
+        },
+        {
+          "property": "schedule_fraction",
+          "unit": "1"
+        }
+      ],
+      "modelEquation": "Immutable owner-profile periodic half-open intervals derate one target; steps split exactly at schedule boundaries; gaps=zero",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    },
+    {
+      "kind": "clock",
+      "assetId": "clock",
+      "signedOperations": [],
+      "parameters": {},
+      "relationships": {},
+      "observations": [
+        {
+          "property": "logical_time_s",
+          "unit": "s"
+        }
+      ],
+      "modelEquation": "Explicit bounded logical timestep and monotonic step sequence; seconds observation is distinct from UTC/network latency",
+      "oracleTests": "test_asset_models.py",
+      "fullStandardsClassQualified": false
+    }
+  ],
+  "numericalOracleTolerance": "1e-24 Decimal for hand-derived arithmetic; native BACnet REAL tests use explicit absolute/relative tolerance, not physical accuracy",
+  "sampleConvention": "End timestamp with final-subinterval power; energy integrates every schedule subinterval; no UTC/event-time equivalence",
+  "boundary": "One connected balanced nominal AC energy bus; no voltage/frequency/reactive-power/dynamic grid-forming model",
+  "domainAdmission": false
+}

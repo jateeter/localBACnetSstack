@@ -1,0 +1,22 @@
+{
+  "runId": "synthetic.bacnet.allassets",
+  "syntheticOnly": true,
+  "assets": [
+    {"id":"pcc","kind":"pcc"},
+    {"id":"meter","kind":"meter"},
+    {"id":"critical","kind":"critical_load","parameters":{"rated_kw":"5"}},
+    {"id":"flexible","kind":"flexible_load","parameters":{"rated_kw":"2"}},
+    {"id":"pv","kind":"pv","inverterId":"inverter","parameters":{"rated_kw":"4"}},
+    {"id":"inverter","kind":"inverter","parameters":{"rated_kw":"4","efficiency":"0.95"}},
+    {"id":"battery","kind":"storage","parameters":{"rated_kw":"4","capacity_kwh":"10","stored_kwh":"5","charge_efficiency":"0.9","discharge_efficiency":"0.8"}},
+    {"id":"ev","kind":"ev","parameters":{"capacity_kwh":"40","stored_kwh":"20"}},
+    {"id":"evse","kind":"evse","evId":"ev","parameters":{"rated_kw":"3","charge_efficiency":"0.9"}},
+    {"id":"hvac","kind":"hvac","parameters":{"rated_kw":"2","cop":"3","thermal_capacity_kwh_per_degC":"2","ambient_degC":"15","initial_degC":"20","min_degC":"10","max_degC":"30","ua_kw_per_degC":"0.1"}},
+    {"id":"thermal","kind":"thermal_storage","parameters":{"rated_kw":"3","capacity_kwh":"10","stored_kwh":"5","charge_cop":"2","standing_loss_per_hour":"0.01"}},
+    {"id":"transformer","kind":"transformer","parameters":{"rated_kw":"50","no_load_loss_kw":"0.05","resistance_loss_fraction":"0.02"}},
+    {"id":"breaker","kind":"breaker"},
+    {"id":"protection","kind":"protection","parameters":{"trip_kw":"40"}},
+    {"id":"controller","kind":"controller","controlledAssetId":"flexible","parameters":{"period_ms":"60000"},"schedule":[{"startMs":0,"endMs":30000,"fraction":"1"},{"startMs":30000,"endMs":60000,"fraction":"0.5"}]},
+    {"id":"clock","kind":"clock"}
+  ]
+}
