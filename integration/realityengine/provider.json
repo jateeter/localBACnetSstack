@@ -27,7 +27,7 @@
     "schedules-and-demand-response",
     "quality-freshness-and-device-identity"
   ],
-  "coverageRule": "Trace every applicable FSGIM asset/function and standard-defined class to actual BACnet object/property and governed integration evidence. A generic object or provider advertisement does not establish complete coverage.",
+  "coverageRule": "Use actual BACnet object/property/device definitions as the working asset/attribute surrogate. Qualify implemented behavior and Source/actuation/readback per selected family; formal FSGIM text is not a blocker for this work.",
   "sourceMappingRule": "Follow the MQTT pattern: stable source/object/property identities, explicit units/scale/sign/quality/freshness, existing authorized source allocation, actual native delivery/readback and recovery evidence.",
   "status": "UNIVERSE_PROVIDER_CONTRACT_NOT_FULL_BACNET_QUALIFICATION",
   "syntheticSourceProvisioning": "BNS01_BNS10_PENDING_EXECUTION",
@@ -40,5 +40,8 @@
   "mcpRole": "OPTIONAL_GOVERNED_AGENT_CONTROL_CAPABILITY_NOT_A_REPLACEMENT_FOR_BACNET_SOURCE_OBSERVATIONS",
   "componentSimulator": "integration/realityengine/btm_simulator.py",
   "componentSimulatorScope": "REDUCED_ORDER_INITIAL_COMPONENT_NOT_FULL_ASSET_SIMULATION",
-  "nativeComponentEvidence": "integration/realityengine/component-evidence.json"
+  "nativeComponentEvidence": "integration/realityengine/component-evidence.json",
+  "workingCoverageAuthority": "BACNET_AS_FSGIM_SURROGATE",
+  "surrogatePolicy": "integration/realityengine/fsgim-surrogate-policy.json",
+  "formalFsgimTextRequiredForCurrentWork": false
 }

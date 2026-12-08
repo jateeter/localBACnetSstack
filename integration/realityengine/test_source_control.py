@@ -17,7 +17,9 @@ class PE:
             if ident == self.fail_sensor: raise OSError('simulated uncertain delivery')
             self.sources[ident]['lastValue'] = body['values']
             self.sources[ident]['active'] = True
-        elif method == 'PATCH': self.sources[ident].update(body)
+        elif method == 'PATCH':
+            self.sources[ident].update(body)
+            return {'source': self.sources[ident]}
         elif method == 'DELETE': del self.sources[ident]
         return {'success': True}
 

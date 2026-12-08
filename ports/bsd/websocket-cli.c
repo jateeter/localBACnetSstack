@@ -16,6 +16,7 @@
 #if defined(RE_BACNET_SC_TLS13_ONLY) && !defined(LWS_WITH_MBEDTLS)
 #include <openssl/ssl.h>
 #endif
+#include "../posix/realityengine-tls.h"
 
 #undef DEBUG_PRINTF
 #if DEBUG_WEBSOCKET_CLIENT
@@ -239,6 +240,18 @@ static int bws_cli_websocket_event(
         reason, user, in);
 
     switch (reason) {
+#if defined(RE_BACNET_SC_TLS13_ONLY) && !defined(LWS_WITH_MBEDTLS)
+        case LWS_CALLBACK_OPENSSL_LOAD_EXTRA_CLIENT_VERIFY_CERTS: {
+            if (!realityengine_tls_profile((SSL_CTX *)user)) {
+                /* lws 4.3 ignores this client callback's return value. A
+                   trusted local profile failure must terminate this explicit
+                   provider process, never continue with default TLS policy. */
+                fprintf(stderr, "Canonical BACnet TLS profile/CRL failed\n");
+                exit(2);
+            }
+            break;
+        }
+#endif
         case LWS_CALLBACK_CLIENT_ESTABLISHED: {
             pthread_mutex_lock(&bws_cli_mutex);
             h = bws_cli_find_connnection(wsi);

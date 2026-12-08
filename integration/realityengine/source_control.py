@@ -15,9 +15,14 @@ import time
 import uuid
 from btm_simulator import canonical, number, signature
 
+POINT_UNITS = {
+    'kW': (48, 'kilowatts'), 'kWh': (19, 'kilowatt-hours'),
+    '1': (95, 'no-units'), 'degC': (62, 'degrees-celsius'),
+    's': (73, 'seconds'),
+}
 
 class SourceBridge:
-    def __init__(self, mapping, reader, pe):
+    def __init__(self, mapping, reader, pe, enrollment=None):
         self.mapping = deepcopy(mapping)
         self.reader, self.pe = reader, pe
         self.sequence = 0
@@ -25,6 +30,7 @@ class SourceBridge:
         self.latest = None
         self.lock = threading.RLock()
         self.owned = []
+        self.enrollment = enrollment
         if (mapping.get('kind') != 'TEST_ONLY_EXPLICIT_BACNET_SOURCE_ALLOCATION'
                 or mapping.get('syntheticOnly') is not True
                 or mapping.get('domainAdmission') is not False):
@@ -41,7 +47,8 @@ class SourceBridge:
                     or type(row['offset']) is not int
                     or not 0 <= row['offset'] < mapping['vectorDimension']
                     or row['objectType'] != 0 or row['property'] != 85
-                    or row['unit'] != 'kW' or row['bacnetUnits'] != 'kilowatts'
+                    or row['unit'] not in POINT_UNITS
+                    or row['bacnetUnits'] != POINT_UNITS[row['unit']][1]
                     or not 100 <= mapping['ttlMs'] <= 5000):
                 raise ValueError('Invalid or overlapping explicit point mapping')
             if number(row['scale']) <= 0:
@@ -51,26 +58,43 @@ class SourceBridge:
 
     def provision(self):
         with self.lock:
+            if self.owned:
+                raise ValueError('Live Source ownership cannot be provisioned twice')
             existing = self.pe('GET', '/api/sources')['sources']
+            known = {s['id']: s for s in existing}
+            desired = []
+            for row in self.mapping['points']:
+                source = {'id': row['sourceId'], 'sensorId': row['sourceId'],
+                          'name': 'bacnet:' + row['sourceId'], 'type': 'sensor',
+                          'origin': 'bacnet', 'active': False, 'ttlMs': self.mapping['ttlMs'],
+                          'region': {'offset': row['offset'], 'length': 1}}
+                if self.enrollment is not None:
+                    source = self.enrollment.configuration(source)
+                if source['id'] in known:
+                    if self.enrollment is None:
+                        raise ValueError('Existing Source identity cannot be adopted')
+                    self.enrollment.authorize_recovery(source, known[source['id']])
+                desired.append(source)
+            recovered = {s['id'] for s in desired if s['id'] in known}
             occupied = {i for s in existing for i in range(s['region']['offset'],
-                        s['region']['offset'] + s['region']['length'])}
-            if any(s['id'] in {r['sourceId'] for r in self.mapping['points']} for s in existing):
-                raise ValueError('Existing Source identity cannot be adopted')
+                        s['region']['offset'] + s['region']['length']) if s['id'] not in recovered}
             if occupied & {r['offset'] for r in self.mapping['points']}:
                 raise ValueError('Allocated Source cells are already occupied')
             try:
-                for row in self.mapping['points']:
-                    source = {'id': row['sourceId'], 'sensorId': row['sourceId'],
-                              'name': 'bacnet:' + row['sourceId'], 'type': 'sensor',
-                              'origin': 'bacnet', 'active': False,
-                              'ttlMs': self.mapping['ttlMs'],
-                              'region': {'offset': row['offset'], 'length': 1}}
-                    actual = self.pe('POST', '/api/sources', source)['source']
+                for source in desired:
+                    if self.enrollment is not None:
+                        self.enrollment.prepare(source)
+                    if source['id'] in recovered:
+                        actual = self.pe('PATCH', '/api/sources/' + source['id'], {'active': False})['source']
+                    else:
+                        actual = self.pe('POST', '/api/sources', source)['source']
                     # An ambiguous transport failure is not retried or adopted.
-                    self.owned.append(row['sourceId'])
-                    if (actual['id'] != row['sourceId'] or actual['active'] is not False
+                    self.owned.append(source['id'])
+                    if (actual['id'] != source['id'] or actual['active'] is not False
                             or actual['region'] != source['region']):
                         raise ValueError('PE Source provisioning differs')
+                    if self.enrollment is not None:
+                        self.enrollment.confirm(source, actual)
             except BaseException:
                 self.invalidate()
                 raise
@@ -160,7 +184,7 @@ class ReadbackControl:
     delivery and uncertain completion never trigger automatic actuation retries.
     """
     def __init__(self, bridge, plant, plant_lock, publish, ledger, authority_key,
-                 actuator_key, run_id, peer_sha256, battery_source, pcc_source):
+                 actuator_key, run_id, peer_sha256, battery_source, pcc_source, recovery=None):
         if len(authority_key) < 32 or len(actuator_key) < 32:
             raise ValueError('Separate pinned authority and actuator keys required')
         if authority_key == actuator_key:
@@ -172,6 +196,7 @@ class ReadbackControl:
         self.battery_source, self.pcc_source = battery_source, pcc_source
         self.lock = threading.RLock()
         self.pending = None
+        self.recovery = recovery
 
     def dispatch(self, arguments, peer_sha256):
         with self.lock, self.bridge.lock:
@@ -196,6 +221,8 @@ class ReadbackControl:
             expected = {self.battery_source: -requested,
                         self.pcc_source: number(observation['values'][self.pcc_source])
                         - number(observation['values'][self.battery_source]) - requested}
+            if self.recovery is not None:
+                self.recovery.prepare(grant, observation, {k: str(v) for k, v in expected.items()})
             self.ledger.reserve(grant)  # durable before actuation; consumed even on failure
             with self.plant_lock:
                 applied = self.plant.dispatch(command, signature(command, self.actuator_key),
@@ -228,5 +255,9 @@ class ReadbackControl:
             receipt = {'status': 'ACKNOWLEDGED_BY_BACNET_READBACK',
                        'intentId': pending['intentId'], 'commandSHA256': pending['commandSHA256'],
                        'observation': observation, 'synthetic': True, 'domainAdmission': False}
+            if self.recovery is not None:
+                self.recovery.record_readback(receipt)
             self.ledger.acknowledge(grant, receipt)
+            if self.recovery is not None:
+                self.recovery.acknowledged()
             return receipt

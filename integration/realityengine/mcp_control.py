@@ -99,6 +99,8 @@ def server(control, context, peer_sha256):
                         elif name == 'bacnet.dispatch':
                             value = control.dispatch(arguments, peer)
                         elif name == 'bacnet.readback' and set(arguments) == {'intentId'}:
+                            if hasattr(control, 'prepare_readback'):
+                                control.prepare_readback(arguments['intentId'])
                             control.bridge.collect()
                             value = control.confirm(arguments['intentId'])
                         else:

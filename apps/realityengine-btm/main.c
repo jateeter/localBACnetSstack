@@ -22,6 +22,7 @@
 #include "bacnet/basic/service/h_noserv.h"
 #include "bacnet/basic/service/h_apdu.h"
 #include "bacnet/datalink/datalink.h"
+#include "../../ports/posix/realityengine-parent.h"
 #include "bacnet/datalink/dlenv.h"
 
 #if !BACDL_BSC || !defined(RE_BACNET_SC_TLS13_ONLY)
@@ -148,7 +149,14 @@ int main(int argc, char **argv)
 {
     unsigned i;
     char *end;
+    char device_name[80];
     unsigned long device;
+#if defined(RE_BACNET_SC_TLS13_ONLY)
+    if (!realityengine_parent_watch()) {
+        return 2;
+    }
+#endif
+
     if (argc != 3 || !getenv("BACNET_DATALINK") ||
         strcmp(getenv("BACNET_DATALINK"), "bsc") != 0 ||
         !getenv("BACNET_SC_PRIMARY_HUB_URI") ||
@@ -170,12 +178,15 @@ int main(int argc, char **argv)
     }
     Snapshot = argv[2];
     Device_Set_Object_Instance_Number((uint32_t)device);
-    Device_Object_Name_ANSI_Init("RealityEngine synthetic BTM plant");
+    snprintf(
+        device_name, sizeof(device_name), "RealityEngine synthetic BTM %lu",
+        device);
     Device_Create_Object_List_Max_Set(MAX_POINTS);
     Device_Create_Object_Type_Max_Set(8);
     bacnet_basic_init_callback_set(initialize, NULL);
     bacnet_basic_task_callback_set(update, NULL);
     bacnet_basic_init();
+    Device_Object_Name_ANSI_Init(device_name);
     /* Only RP/RPM. Agentic control changes the governed simulator, never these
        remotely writable properties or device configuration. */
     for (i = 0; i < MAX_BACNET_CONFIRMED_SERVICE; i++) {
@@ -190,6 +201,12 @@ int main(int argc, char **argv)
     bacnet_port_task_callback_set(dlenv_maintenance_timer);
     bacnet_port_init();
     for (;;) {
+#if defined(RE_BACNET_SC_TLS13_ONLY)
+        if (!realityengine_parent_alive()) {
+            fprintf(stderr, "BACnet supervisor owner is no longer present\n");
+            return 2;
+        }
+#endif
         bacnet_basic_task();
         bacnet_port_task();
     }
