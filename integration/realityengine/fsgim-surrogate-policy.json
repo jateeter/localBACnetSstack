@@ -169,6 +169,6 @@
   "domainAdmission": false,
   "modelContract": {
     "path": "integration/realityengine/asset-model-contract.json",
-    "sha256": "15b3a2665ddb15fbebd883bddf5242d9afa37092148bd4f1810c92fe0a1b7e01"
+    "sha256": "aa4798cbd1d59652464bcb994f43781335fda5386e3e0a4146cdf9e5330a2b56"
   }
 }

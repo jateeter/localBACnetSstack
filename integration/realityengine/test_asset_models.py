@@ -152,6 +152,19 @@ class AssetModels(unittest.TestCase):
         self.assertEqual(p.grid_kw,0);self.assertEqual(n(p,'transformer','loss_kw'),0)
         self.assertEqual(n(p,'pcc','unserved_kw'),5)
 
+    def test_battery_inverter_losses_are_not_battery_path_rollup(self):
+        q=only('battery','inverter');q['assets'][1]['inverterId']='inverter';p=Plant(q)
+        command(p,'battery','dispatch_kw','3.8');p.step(60000)
+        # 5kW chemical energy -> 4kW DC -> 3.8kW bus.
+        self.close_decimal(n(p,'battery','stored_kwh'),D(5)-D(5)/60)
+        self.close_decimal(n(p,'inverter','loss_kw'),D('.2'))
+        self.close_decimal(n(p,'battery','loss_kw'),D('1.2'))
+        p=Plant(q);command(p,'battery','dispatch_kw','-4');p.step(60000)
+        # 4kW bus -> 3.8kW DC -> 3.42kW chemical charge.
+        self.close_decimal(n(p,'inverter','loss_kw'),D('.2'))
+        self.close_decimal(n(p,'battery','loss_kw'),D('.58'))
+        self.close_decimal(n(p,'battery','stored_kwh'),D(5)+D('3.42')/60)
+
     def test_all_assets_manifest_is_semantically_backed_and_normalized(self):
         m=json.loads((ROOT/'all-assets-manifest.json').read_text());validate_manifest(m);snap=Plant(m['plant']).step(1000)
         points={(x['assetId'],x['property']):D(x['value']) for x in snap['points']}
