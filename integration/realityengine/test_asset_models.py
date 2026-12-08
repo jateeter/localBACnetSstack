@@ -153,7 +153,7 @@ class AssetModels(unittest.TestCase):
         self.assertEqual(n(p,'pcc','unserved_kw'),5)
 
     def test_battery_inverter_losses_are_not_battery_path_rollup(self):
-        q=only('battery','inverter');q['assets'][1]['inverterId']='inverter';p=Plant(q)
+        q=only('battery','inverter');next(a for a in q['assets'] if a['id']=='battery')['inverterId']='inverter';p=Plant(q)
         command(p,'battery','dispatch_kw','3.8');p.step(60000)
         # 5kW chemical energy -> 4kW DC -> 3.8kW bus.
         self.close_decimal(n(p,'battery','stored_kwh'),D(5)-D(5)/60)
