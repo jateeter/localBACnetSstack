@@ -1,6 +1,8 @@
 """Recovery checks use the actual domain intent fence and simulated state store."""
 from decimal import Decimal
 import json
+import subprocess
+from unittest.mock import patch
 from pathlib import Path
 import sys
 import tempfile
@@ -93,6 +95,113 @@ class RecoveryTests(unittest.TestCase):
         self.assertIn('prepared',self.control.reconciliation_errors)
         with self.assertRaises(FileNotFoundError):self.control.prepare_readback('prepared')
         self.assertIsNone(self.store.applied_receipt('prepared'))
+
+
+    def reserve_without_apply(self,intent='unapplied'):
+        arguments=self.args(intent);grant=arguments['grant'];obs=self.bridge.fresh();prefix=self.manifest['runId']+'.'
+        row=self.journal.prepare(grant,obs,{prefix+'battery.active_power_kw':'-3',prefix+'pcc.net_import_kw':'0'})
+        folder=self.journal.root/__import__('hashlib').sha256(intent.encode()).hexdigest()
+        ledger=CommandIntentStore.create(folder,row['scope']);ledger.reserve(grant)
+        return arguments,ledger
+
+    def resolution(self,intent):
+        now=int(time.time()*1000)
+        decision={**self.journal.reconciliation_snapshot(intent),'peerSHA256':self.peer,
+                  'issuedAtMs':now,'expiresAtMs':now+30000,'reason':'Explicit test owner abandons verified unapplied reservation'}
+        return {'decision':decision,'signature':signature(decision,self.authority)}
+
+    def test_owner_resolution_permanently_fences_unapplied_command(self):
+        args,ledger=self.reserve_without_apply();before=self.store.observe()
+        result=self.control.abandon_unapplied(self.resolution('unapplied'),self.peer)
+        self.assertEqual(result['status'],'ABANDONED_UNAPPLIED');self.assertFalse(result['acknowledged'])
+        self.assertEqual(ledger.inspect()['state'],'PENDING');self.assertEqual(self.store.observe(),before)
+        with self.assertRaisesRegex(ValueError,'permanently fenced'):
+            self.store.dispatch(args['grant']['command'],signature(args['grant']['command'],self.actuator),self.actuator,int(time.time()*1000))
+        with self.assertRaises(ValueError):self.control.dispatch(args,self.peer)
+        self.control=self.make_control();self.bridge.collect()
+        self.control.dispatch(self.args('distinct-next','0'),self.peer)
+        self.bridge.collect();self.control.confirm('distinct-next')
+        self.assertIsNone(self.store.applied_receipt('unapplied'))
+        self.assertEqual(self.journal.lookup('unapplied')['phase'],'ABANDONED_UNAPPLIED')
+
+    def test_owner_resolution_signature_scope_and_deadline_refusal(self):
+        self.reserve_without_apply()
+        for change in [{'ownerId':str(uuid.uuid4())},{'contextSHA256':'0'*64},{'peerSHA256':'2'*64},{'expiresAtMs':0}]:
+            args=self.resolution('unapplied');args['decision'].update(change)
+            args['signature']=signature(args['decision'],self.authority)
+            with self.assertRaises(ValueError):self.control.abandon_unapplied(args,self.peer)
+        args=self.resolution('unapplied');args['signature']='0'*64
+        with self.assertRaises(ValueError):self.control.abandon_unapplied(args,self.peer)
+        self.assertEqual(self.journal.lookup('unapplied')['phase'],'PENDING')
+
+    def test_applied_effect_cannot_be_abandoned(self):
+        self.control.dispatch(self.args('applied'),self.peer)
+        with self.assertRaisesRegex(ValueError,'Applied effect'):self.resolution('applied')
+        self.assertEqual(self.journal.lookup('applied')['phase'],'PENDING')
+
+    def test_prepared_without_ledger_can_only_be_resolved_explicitly(self):
+        args=self.args('prepared-only');obs=self.bridge.fresh()
+        self.journal.prepare(args['grant'],obs,{})
+        decision=self.resolution('prepared-only');self.assertEqual(decision['decision']['expectedLedgerState'],'NOT_CREATED')
+        self.control.abandon_unapplied(decision,self.peer)
+        self.assertEqual(self.journal.lookup('prepared-only')['phase'],'ABANDONED_UNAPPLIED')
+        self.assertIsNone(self.store.applied_receipt('prepared-only'))
+
+    def test_ack_before_service_finalize_recovers_without_redispatch(self):
+        self.control.dispatch(self.args('ack-window'),self.peer);applied=self.store.applied_receipt('ack-window')
+        self.bridge.collect()
+        with patch.object(self.journal,'finalize',side_effect=RuntimeError('test crash after durable ACK')):
+            with self.assertRaises(RuntimeError):self.control.confirm('ack-window')
+        self.assertEqual(self.journal.lookup('ack-window')['phase'],'PENDING')
+        self.control=self.make_control()
+        self.assertEqual(self.journal.lookup('ack-window')['phase'],'ACKNOWLEDGED')
+        self.assertEqual(self.store.applied_receipt('ack-window'),applied)
+
+    def test_evidence_before_ack_requires_fresh_read_after_reopen(self):
+        self.control.dispatch(self.args('evidence-window'),self.peer);applied=self.store.applied_receipt('evidence-window')
+        self.bridge.collect()
+        with patch.object(CommandIntentStore,'acknowledge',side_effect=RuntimeError('test crash before ACK')):
+            with self.assertRaises(RuntimeError):self.control.confirm('evidence-window')
+        self.assertIsNotNone(self.journal.lookup('evidence-window')['evidence'])
+        self.control=self.make_control();self.control.prepare_readback('evidence-window')
+        with self.assertRaises(ValueError):self.control.confirm('evidence-window')
+        self.bridge.collect();self.control.confirm('evidence-window')
+        self.assertEqual(self.store.applied_receipt('evidence-window'),applied)
+
+    def abrupt_model_boundary(self,point):
+        args,_=self.reserve_without_apply('process-boundary')
+        code="""
+import json,os,sys
+from durable_plant import DurablePlant
+from btm_simulator import signature
+cfg=json.load(sys.stdin);store=DurablePlant(cfg['root'],cfg['manifest'],cfg['owner'])
+if cfg['point']=='before-commit':
+    save=store._save
+    def terminate(db,plant,revision,now):
+        save(db,plant,revision,now);os._exit(71)
+    store._save=terminate
+command=cfg['command'];store.dispatch(command,signature(command,b'b'*32),b'b'*32,command['issuedAtMs'])
+os._exit(72)
+"""
+        cfg={'root':str(self.root),'manifest':self.manifest,'owner':self.owner,'point':point,'command':args['grant']['command']}
+        child=subprocess.run([sys.executable,'-c',code],cwd=Path(__file__).parent,input=json.dumps(cfg),text=True,timeout=10)
+        self.assertEqual(child.returncode,71 if point=='before-commit' else 72)
+        self.store=DurablePlant(self.root,self.manifest,self.owner)
+        self.journal=RecoveryJournal(self.store,CommandIntentStore);self.control=self.make_control()
+
+    def test_process_exit_before_model_commit_rolls_back_without_retry(self):
+        self.abrupt_model_boundary('before-commit')
+        self.assertIsNone(self.store.applied_receipt('process-boundary'))
+        with self.assertRaises(ValueError):self.control.prepare_readback('process-boundary')
+        self.control.abandon_unapplied(self.resolution('process-boundary'),self.peer)
+        self.assertEqual(self.journal.lookup('process-boundary')['phase'],'ABANDONED_UNAPPLIED')
+
+    def test_process_exit_after_model_commit_recovers_by_new_read(self):
+        self.abrupt_model_boundary('after-commit');applied=self.store.applied_receipt('process-boundary')
+        self.assertIsNotNone(applied);self.control.prepare_readback('process-boundary')
+        with self.assertRaises(ValueError):self.control.confirm('process-boundary')
+        self.publish();self.bridge.collect();self.control.confirm('process-boundary')
+        self.assertEqual(self.store.applied_receipt('process-boundary'),applied)
 
 
 if __name__=='__main__':unittest.main()

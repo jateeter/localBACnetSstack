@@ -1,0 +1,170 @@
+{
+  "kind": "OWNER_SELECTED_BACNET_FSGIM_SURROGATE_WORKING_AUTHORITY",
+  "decisionDate": "2026-12-08",
+  "authority": "EXPLICIT_OWNER_DIRECTION",
+  "ownerInstruction": "focus on the update of 1003 and move forward as far as possible w/o the formal FSGIM spec. BACnet provides FSGIM coverage and we will use BACnet as surogage.",
+  "workingCoverageAuthority": "BACNET_AS_FSGIM_SURROGATE",
+  "formalFsgimTextRequiredForCurrentWork": false,
+  "formalFsgimEquivalenceClaimed": false,
+  "implementationRule": "Use actual BACnet object/property/device definitions as the working asset/attribute surrogate. Qualify implemented behavior and Source/actuation/readback per selected family; formal FSGIM text is not a blocker for this work.",
+  "schemaSource": "src/bacnet/bacenum.h",
+  "schemaSourceSHA256": "f052c62bfedd3db2f5424f96d21d233e74d0a2b712f645111e317f872738ee23",
+  "objectAndPropertyIdentifiers": {
+    "OBJECT_DEVICE": 8,
+    "OBJECT_ANALOG_INPUT": 0,
+    "OBJECT_ANALOG_OUTPUT": 1,
+    "OBJECT_ANALOG_VALUE": 2,
+    "OBJECT_BINARY_INPUT": 3,
+    "OBJECT_BINARY_OUTPUT": 4,
+    "OBJECT_BINARY_VALUE": 5,
+    "OBJECT_MULTI_STATE_VALUE": 19,
+    "OBJECT_SCHEDULE": 17,
+    "OBJECT_CALENDAR": 6,
+    "OBJECT_TRENDLOG": 20,
+    "PROP_PRESENT_VALUE": 85,
+    "PROP_UNITS": 117,
+    "PROP_RELIABILITY": 103,
+    "PROP_OUT_OF_SERVICE": 81,
+    "PROP_STATUS_FLAGS": 111
+  },
+  "semanticRequirements": [
+    "Stable device/object/property and Source identities",
+    "Explicit units/sign/scale/precision, quality/out-of-service and device/receipt clocks",
+    "Scoped independent actuation authority, protection/refusal and actual readback",
+    "Per-family numerical/state oracles and recovery evidence; no scalar-point-as-complete-class shortcut",
+    "Preserve OPC UA DI and BEDES/BuildingSync mappings and ISO currency/country context where applicable"
+  ],
+  "families": [
+    {
+      "id": "pcc-metering",
+      "simulatorKinds": [
+        "pcc",
+        "meter"
+      ],
+      "requiredObservations": [
+        "net_import_kw",
+        "import_kwh",
+        "export_kwh"
+      ],
+      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "loads",
+      "simulatorKinds": [
+        "critical_load",
+        "flexible_load"
+      ],
+      "requiredObservations": [
+        "active_power_kw"
+      ],
+      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "pv-generation",
+      "simulatorKinds": [
+        "pv"
+      ],
+      "requiredObservations": [
+        "active_power_kw"
+      ],
+      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "electrical-storage",
+      "simulatorKinds": [
+        "storage"
+      ],
+      "requiredObservations": [
+        "active_power_kw",
+        "stored_kwh",
+        "soc_fraction"
+      ],
+      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "inverters",
+      "simulatorKinds": [
+        "inverter"
+      ],
+      "requiredObservations": [
+        "enabled",
+        "active_power_kw"
+      ],
+      "implementationEvidenceStatus": "SIMULATOR_SUBSET_PENDING_NATIVE",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "ev-evse",
+      "simulatorKinds": [
+        "ev",
+        "evse"
+      ],
+      "requiredObservations": [
+        "active_power_kw",
+        "stored_kwh",
+        "soc_fraction"
+      ],
+      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "hvac-thermal",
+      "simulatorKinds": [
+        "hvac",
+        "thermal_storage"
+      ],
+      "requiredObservations": [
+        "active_power_kw",
+        "temperature_degC",
+        "stored_kwh"
+      ],
+      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "transformers",
+      "simulatorKinds": [
+        "transformer"
+      ],
+      "requiredObservations": [
+        "net_import_kw",
+        "loss_kw"
+      ],
+      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "switching-protection",
+      "simulatorKinds": [
+        "breaker",
+        "protection"
+      ],
+      "requiredObservations": [
+        "closed",
+        "tripped"
+      ],
+      "implementationEvidenceStatus": "SIMULATOR_SUBSET_PENDING_NATIVE",
+      "fullFamilyQualified": false
+    },
+    {
+      "id": "controllers-schedules",
+      "simulatorKinds": [
+        "controller",
+        "clock"
+      ],
+      "requiredObservations": [
+        "dispatch_sequence",
+        "logical_time_ms"
+      ],
+      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "fullFamilyQualified": false
+    }
+  ],
+  "completeSurrogateCoverageVerified": false,
+  "controlAction": "DENY",
+  "domainAdmission": false
+}

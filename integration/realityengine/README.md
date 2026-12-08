@@ -100,3 +100,9 @@ BSD and Linux source paths; Linux execution remains to be qualified.
 Full crash-boundary coverage, native universe lifecycle wiring, broader asset
 models, fresh-source all-engine proof, and real specialist integration remain
 BNS07/BNS11 follow-up work. Formal BSAC cases and admission remain unchanged.
+
+## Owner-selected BACnet surrogate coverage
+
+BACnet is the working surrogate for FSGIM asset/attribute coverage under the 8 December 2026 owner instruction. `fsgim-surrogate-policy.json` records the exact directive, source-pinned BACnet object/property identifiers and ten explicit coverage families. Missing formal FSGIM text does not block implementation, simulation, provisioning or qualification of this surrogate. Actual per-family models, semantics and native Source/actuation/readback evidence are still required; neither the policy nor an Analog Input alone proves complete family coverage. Formal FSGIM equivalence and domain admission are not claimed.
+
+Owner reconciliation of an unapplied reservation uses an exact independently signed `OWNER_ABANDON_UNAPPLIED` decision, bound to owner, manifest, intent/context, applied-set digest, peer and deadline. The original ledger remains consumed and unacknowledged. The model atomically fences the abandoned intent against late dispatch; only a separately authorized distinct intent may proceed. Applied effects require fresh readback recovery, not abandonment. No MCP tool grants itself this owner authority. Changed recovery source/schema refuses old private state; automatic migration/reseed is not performed.

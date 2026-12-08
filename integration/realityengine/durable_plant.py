@@ -17,7 +17,7 @@ import uuid
 from btm_simulator import Plant,canonical
 from provisioning import validate_manifest,manifest_sha256
 
-MODEL_SHA=hashlib.sha256((Path(__file__).parent/'btm_simulator.py').read_bytes()).hexdigest()
+MODEL_SHA=hashlib.sha256((Path(__file__).parent/'btm_simulator.py').read_bytes()+Path(__file__).read_bytes()).hexdigest()
 DECIMALS=('import_kwh','export_kwh','grid_kw')
 MAX_STATE=1048576
 
@@ -124,6 +124,9 @@ class DurablePlant:
     def dispatch(self,command,mac,key,now_ms):
         with closing(self._connect()) as db:
             db.execute('BEGIN IMMEDIATE');plant,revision,now=self._load(db)
+            if (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='owner_resolution'").fetchone()
+                    and db.execute('SELECT 1 FROM owner_resolution WHERE intent=?',(command.get('intentId'),)).fetchone()):
+                raise ValueError('Owner-abandoned intent permanently fenced; no redispatch')
             row=db.execute('SELECT command,sha,receipt,receipt_sha,revision,applied_utc_ms FROM applied WHERE intent=?',(command.get('intentId'),)).fetchone()
             if row:
                 if (hashlib.sha256(row[0].encode()).hexdigest()!=row[1]
