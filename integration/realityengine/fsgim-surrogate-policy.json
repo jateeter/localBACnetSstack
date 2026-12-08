@@ -46,7 +46,7 @@
         "import_kwh",
         "export_kwh"
       ],
-      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -58,7 +58,7 @@
       "requiredObservations": [
         "active_power_kw"
       ],
-      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -69,7 +69,7 @@
       "requiredObservations": [
         "active_power_kw"
       ],
-      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -82,7 +82,7 @@
         "stored_kwh",
         "soc_fraction"
       ],
-      "implementationEvidenceStatus": "NATIVE_SUBSET_EVIDENCE",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -94,7 +94,7 @@
         "enabled",
         "active_power_kw"
       ],
-      "implementationEvidenceStatus": "SIMULATOR_SUBSET_PENDING_NATIVE",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -108,7 +108,7 @@
         "stored_kwh",
         "soc_fraction"
       ],
-      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -122,7 +122,7 @@
         "temperature_degC",
         "stored_kwh"
       ],
-      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -134,7 +134,7 @@
         "net_import_kw",
         "loss_kw"
       ],
-      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -147,7 +147,7 @@
         "closed",
         "tripped"
       ],
-      "implementationEvidenceStatus": "SIMULATOR_SUBSET_PENDING_NATIVE",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     },
     {
@@ -160,11 +160,15 @@
         "dispatch_sequence",
         "logical_time_ms"
       ],
-      "implementationEvidenceStatus": "PARTIAL_MODEL_PENDING",
+      "implementationEvidenceStatus": "NOMINAL_REDUCED_ORDER_MODEL_IMPLEMENTED_PENDING_FULL_NATIVE_CAPABILITY_QUALIFICATION",
       "fullFamilyQualified": false
     }
   ],
   "completeSurrogateCoverageVerified": false,
   "controlAction": "DENY",
-  "domainAdmission": false
+  "domainAdmission": false,
+  "modelContract": {
+    "path": "integration/realityengine/asset-model-contract.json",
+    "sha256": "15b3a2665ddb15fbebd883bddf5242d9afa37092148bd4f1810c92fe0a1b7e01"
+  }
 }

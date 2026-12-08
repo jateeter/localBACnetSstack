@@ -106,3 +106,50 @@ BNS07/BNS11 follow-up work. Formal BSAC cases and admission remain unchanged.
 BACnet is the working surrogate for FSGIM asset/attribute coverage under the 8 December 2026 owner instruction. `fsgim-surrogate-policy.json` records the exact directive, source-pinned BACnet object/property identifiers and ten explicit coverage families. Missing formal FSGIM text does not block implementation, simulation, provisioning or qualification of this surrogate. Actual per-family models, semantics and native Source/actuation/readback evidence are still required; neither the policy nor an Analog Input alone proves complete family coverage. Formal FSGIM equivalence and domain admission are not claimed.
 
 Owner reconciliation of an unapplied reservation uses an exact independently signed `OWNER_ABANDON_UNAPPLIED` decision, bound to owner, manifest, intent/context, applied-set digest, peer and deadline. The original ledger remains consumed and unacknowledged. The model atomically fences the abandoned intent against late dispatch; only a separately authorized distinct intent may proceed. Applied effects require fresh readback recovery, not abandonment. No MCP tool grants itself this owner authority. Changed recovery source/schema refuses old private state; automatic migration/reseed is not performed.
+
+## Complete nominal asset-model inventory
+
+`all-assets-profile.json` supplies a generic, coupled template for each of the
+sixteen simulator kinds. `asset-model-contract.json` records signed operations,
+actual observations/units, relationships, equations, source digests and the
+independent hand-derived oracle tests. `all-assets-manifest.json` explicitly maps
+49 observations across three balanced native devices into 128 isolated PE cells.
+Reproduce/check these tracked artifacts with `python3 build_asset_template.py
+--write` / `python3 build_asset_template.py` from this directory.
+
+Models cover PCC/directional meters, critical/flexible loads, curtailed PV,
+inverter conversion/disable, storage efficiency/reserve/SOC, EV connection and
+EVSE charging to target capacity, heating/cooling with lumped temperature,
+thermal-store charge/discharge/standing loss, transformer losses in import and
+export, contact isolation, latched kW protection, and profile-owned schedules
+with exact boundary integration and logical clocks. Schedules only derate a
+signed/default setpoint; they never create signing authority. Whole-step failure
+leaves every model state, counter and logical clock unchanged.
+
+Positive AC power consumes from the facility bus; positive storage dispatch
+exports electrical/thermal energy. Heat-pump ambient exchange is disclosed
+separately from electrical input, zone leakage and stored energy. A disconnected
+bus supplies no electrical load and drains no battery; passive zone cooling and
+thermal-store standing loss continue. Every disconnected observation is marked
+unqualified; this model does not establish islanded supply or grid-forming.
+Power observations describe the last integration subinterval and energy counters
+integrate all subintervals. Decimal arithmetic uses a `1e-24` oracle tolerance;
+BACnet REAL readback needs its separately stated floating-point tolerance.
+
+Independent device collection uses at most sixteen workers, joins all workers
+before any failed-fleet return, and retains every member's freshness/Source
+checks. Within one durable store object, explicit local locking serializes SQLite
+connections; it adds no command replay, busy retries or distributed transaction.
+Journal mode is established on creation and required on reopen. New model/source
+bindings intentionally refuse old private state; there is no automatic migration
+or reset. Retain old state for owner-reviewed reconciliation.
+
+`RealityEngine_CI/scripts/test-bacnet-asset-models.py` qualifies actual SC RPM and
+native PE Sources plus signed scripted model effects. The current generic native
+surface is read-only Analog Inputs with explicit semantics, including numeric
+contact/schedule states; it does not claim native Binary Output, Schedule or
+Calendar object/service qualification. The existing storage-only MCP control
+capability is unchanged. Wider per-asset MCP/A2A capability adapters, full
+operating modes, current-source all-engine proof, physical accuracy, standards
+class qualification and domain admission remain separate work. Formal FSGIM text
+is not a prerequisite for this nominal surrogate implementation.

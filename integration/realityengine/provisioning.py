@@ -4,6 +4,7 @@ The manifest declares every device/object/engineering/Source identity; no cell o
 class semantics are inferred from an object number or a generic Analog Input.
 """
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import re
@@ -143,7 +144,12 @@ class SourceFleet:
     def collect(self):
         with self.lock:
             try:
-                observations = {name: bridge.collect() for name, bridge in self.bridges.items()}
+                # Independent devices read concurrently within a bounded pool.
+                # Join every worker before fail-closed invalidation: no worker
+                # may reactivate a Source after a failed fleet returns.
+                with ThreadPoolExecutor(max_workers=len(self.bridges)) as pool:
+                    futures={name:pool.submit(bridge.collect) for name,bridge in self.bridges.items()}
+                    observations={name:future.result() for name,future in futures.items()}
                 # Device reads and PE deliveries are separate transactions. A
                 # fleet never advertises a qualified batch with an expired member.
                 for bridge in self.bridges.values(): bridge.fresh()
