@@ -104,7 +104,7 @@ def segments(assets,start,end):
 
 def advance(plant,dt_ms,sun):
     # Compute prospective flows before changing any reservoir or meter.
-    assets=plant.assets;dt=D(dt_ms)/D(3600000);flows={};updates={};losses={};unserved=D(0)
+    assets=plant.assets;dt=D(dt_ms)/D(3600000);flows={};updates={};losses={};inverter_losses={};unserved=D(0)
     fractions={}
     for a in assets.values():
         if a['kind']!='controller':continue
@@ -122,14 +122,17 @@ def advance(plant,dt_ms,sun):
         if kind=='pv':
             dc=val(a,'rated_kw')*sun;kw=-min(dc*setting(a,'set_limit_fraction','1')*inv_eff,limit) if enabled else D(0)
             used=-kw/inv_eff;losses[ident]=used+kw
+            inverter_losses[ident]=losses[ident]
             updates[ident]={'available_power_kw':dc,'curtailed_kw':dc-used}
         elif kind=='storage':
             request=setting(a,'dispatch_kw') if enabled else D(0);stored=val(a,'stored_kwh');cap=val(a,'capacity_kwh')
             discharge=val(a,'discharge_efficiency','1')*inv_eff;charge=val(a,'charge_efficiency','1')*inv_eff
             if request>=0:
                 output=min(request,limit,(stored-cap*val(a,'reserve_fraction'))*discharge/dt);delta=-output*dt/discharge;kw=-output;losses[ident]=output/discharge-output
+                inverter_losses[ident]=output/inv_eff-output
             else:
                 absorbed=min(-request,limit,(cap*val(a,'max_soc_fraction','1')-stored)/charge/dt);delta=absorbed*charge*dt;kw=absorbed;losses[ident]=absorbed*(1-charge)
+                inverter_losses[ident]=absorbed*(1-inv_eff)
             updates[ident]={'stored_kwh':stored+delta}
         elif kind=='evse':
             ev=assets[a['evId']];eff=val(a,'charge_efficiency','1');stored=val(ev,'stored_kwh')
@@ -182,7 +185,7 @@ def advance(plant,dt_ms,sun):
         if kind=='ev' and (not connected or ident not in updates):put(a,active_power_kw=D(0))
         if kind=='inverter':
             linked=next((x for x in assets.values() if x.get('inverterId')==ident),None)
-            put(a,active_power_kw=flows.get(linked['id'],D(0)) if linked and connected else D(0),loss_kw=losses.get(linked['id'],D(0)) if linked and connected else D(0))
+            put(a,active_power_kw=flows.get(linked['id'],D(0)) if linked and connected else D(0),loss_kw=inverter_losses.get(linked['id'],D(0)) if linked and connected else D(0))
         if kind=='transformer':put(a,net_import_kw=power+transformer_loss if connected else D(0),loss_kw=transformer_loss if connected else D(0))
         if kind=='pcc':put(a,unserved_kw=unserved)
         a['quality']='GOOD_SYNTHETIC' if connected else 'UNQUALIFIED_ISLAND_BALANCE'

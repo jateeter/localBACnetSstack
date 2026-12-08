@@ -1,0 +1,63 @@
+{
+  "kind": "SOURCE_PINNED_NOMINAL_MODEL_AND_CONVERTER_FOLLOWUP_EVIDENCE",
+  "testedProviderCommit": "82f72f9c99af35abc35d74275df2bb81bf2c4cae",
+  "ciRunnerCommit": "b5925e06dbeae9ccd5c82e62e8cdd71cb7b0c4a6",
+  "sourceSHA256": {
+    "btm_simulator.py": "9e705d6fbd858201297c811a2c6c8c49d692e066362cd75b6abb34122fbc7c3d",
+    "asset_models.py": "7c373218e4578344ae74e51b9cc2e5b3ab05f0c0dcffac047e1b2ee610070efb",
+    "durable_plant.py": "7ae0ed6e71f81928d52fc5747e04775a7b7be28a748d96b3ad09874ad93c3a31",
+    "provisioning.py": "59d79cb5ca64b3b5aed27588c8642413e14e2185c9ee8c85677c09d0ff9cfabd",
+    "all-assets-manifest.json": "5596a62c701bf563915aed34e7b330e02e9b4cc7a0a72d341c7808c8e67cf264"
+  },
+  "nativeReportSHA256": "13540d591c288b3028e3857b1df18673eb8869c04f121317b91d0ec68b19323b",
+  "results": [
+    {
+      "case": "ISOLATED_TLS13_MTLS_NATIVE_PE_128_CELLS",
+      "result": "PASS"
+    },
+    {
+      "case": "ALL_SIXTEEN_KINDS_ACTUAL_SC_RPM_AND_NATIVE_PE_SOURCES",
+      "result": "PASS",
+      "modelKinds": 16,
+      "points": 49,
+      "devices": 3
+    },
+    {
+      "case": "INDEPENDENT_COUPLED_INITIAL_PCC_ORACLE",
+      "result": "PASS",
+      "expectedKw": "8.276896"
+    },
+    {
+      "case": "SIGNED_MULTI_ASSET_EFFECTS_READ_BACK_OVER_NATIVE_SC",
+      "result": "PASS",
+      "expectedPccKw": "4.156724"
+    },
+    {
+      "case": "EV_SESSION_AND_INVERTER_DISABLE_READBACK",
+      "result": "PASS"
+    },
+    {
+      "case": "BREAKER_DISCONNECT_INVALIDATES_ALL_SOURCES_WITHOUT_STORAGE_DRAIN",
+      "result": "PASS"
+    },
+    {
+      "case": "EXACT_OWNED_SOURCE_RETIREMENT_PRESERVES_FOREIGN_FIXTURE",
+      "result": "PASS"
+    }
+  ],
+  "nativePEBinarySHA256": "df5eca32d22e0cf41e9c94c207fc134e43ae88ba7f81d19dd335f93d768197c8",
+  "nativePEFreshSourceBuild": false,
+  "providerUnitTestsPassed": 88,
+  "templateDriftCheck": "PASS",
+  "surrogateCheck": "PASS",
+  "linkedConverterOracle": "5 kW chemical -> 4 kW DC -> 3.8 kW bus (inverter .2 kW, battery-path rollup 1.2 kW); charging 4 kW bus -> 3.8 kW DC -> 3.42 kW chemical (inverter .2 kW, rollup .58 kW)",
+  "oracleFixtureFinding": {
+    "result": "FAIL_REPAIRED",
+    "reason": "The initial new oracle selected its inverter link by list position, not battery identity.",
+    "repair": "Bind the explicit battery asset by id.",
+    "failedLogSHA256": "dd885379d395e60ea924ebe4c2fbbfd7cb42326f43b16e04a9849a97147eb8c9"
+  },
+  "scope": "All sixteen declared nominal kinds, 49 native observations, three devices; read-only AI surfaces and signed scripted model caller. Existing storage-only MCP capability unchanged. No full-universe/current-source-all-engine/physical/standards-class qualification, independent certification or domain admission.",
+  "domainAdmission": false,
+  "privateEvidence": "Original runtime PKI/state/logs remain protected; this safe summary and hashes are not original raw evidence."
+}

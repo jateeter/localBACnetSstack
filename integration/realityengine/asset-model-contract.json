@@ -7,7 +7,7 @@
   "nativeObjectSurface": "READ_ONLY_ANALOG_INPUT_WITH_EXPLICIT_SEMANTICS_NOT_NATIVE_SCHEDULE_OR_OUTPUT_OBJECT_QUALIFICATION",
   "modelSourceSHA256": {
     "btm_simulator.py": "9e705d6fbd858201297c811a2c6c8c49d692e066362cd75b6abb34122fbc7c3d",
-    "asset_models.py": "07aa95cf49849813a281719772d22e8ee9cfe305727f566cc0103a72b70a0a48"
+    "asset_models.py": "7c373218e4578344ae74e51b9cc2e5b3ab05f0c0dcffac047e1b2ee610070efb"
   },
   "templates": [
     {
