@@ -184,7 +184,7 @@ class ReadbackControl:
     delivery and uncertain completion never trigger automatic actuation retries.
     """
     def __init__(self, bridge, plant, plant_lock, publish, ledger, authority_key,
-                 actuator_key, run_id, peer_sha256, battery_source, pcc_source, recovery=None):
+                 actuator_key, run_id, peer_sha256, battery_source, pcc_source, recovery=None, policy=None):
         if len(authority_key) < 32 or len(actuator_key) < 32:
             raise ValueError('Separate pinned authority and actuator keys required')
         if authority_key == actuator_key:
@@ -197,6 +197,10 @@ class ReadbackControl:
         self.lock = threading.RLock()
         self.pending = None
         self.recovery = recovery
+        self.policy = policy
+
+    def describe_capabilities(self):
+        return self.policy.describe() if self.policy is not None else {'profile':'STORAGE_LEGACY','domainAdmission':False}
 
     def dispatch(self, arguments, peer_sha256):
         with self.lock, self.bridge.lock:
@@ -212,15 +216,15 @@ class ReadbackControl:
                     or grant['collectorEpoch'] != observation['collectorEpoch']):
                 raise ValueError('Observation revision changed')
             command = grant['command']
-            if (command.get('runId') != self.run_id or command.get('assetId') != 'battery'
-                    or command.get('operation') != 'dispatch_kw'):
-                raise ValueError('Synthetic storage capability scope rejected')
-            # Plant rejects malformed commands, deadlines, envelope violations
-            # and protection holds independently of the tool-facing decision.
-            requested = number(command['value'])
-            expected = {self.battery_source: -requested,
-                        self.pcc_source: number(observation['values'][self.pcc_source])
-                        - number(observation['values'][self.battery_source]) - requested}
+            if command.get('runId') != self.run_id:raise ValueError('Run capability scope rejected')
+            if self.policy is not None:
+                expected=self.policy.expectations(command,observation)
+            else:
+                if command.get('assetId')!='battery' or command.get('operation')!='dispatch_kw':
+                    raise ValueError('Synthetic storage capability scope rejected')
+                requested=number(command['value'])
+                expected={self.battery_source:-requested,
+                          self.pcc_source:number(observation['values'][self.pcc_source])-number(observation['values'][self.battery_source])-requested}
             if self.recovery is not None:
                 self.recovery.prepare(grant, observation, {k: str(v) for k, v in expected.items()})
             self.ledger.reserve(grant)  # durable before actuation; consumed even on failure
@@ -249,12 +253,15 @@ class ReadbackControl:
             observation = self.bridge.fresh()
             if (observation['sequence'] <= pending['afterSequence']
                     or observation['readStartedMonotonic'] <= pending['appliedMonotonic']
-                    or any(abs(number(observation['values'][k])-number(v)) > Decimal('.001')
-                           for k, v in pending['expected'].items())):
+                    or (not self.policy.readback_matches(grant['command'],observation['values'],pending['expected']) if self.policy is not None
+                        else any(abs(number(observation['values'][k])-number(v)) > Decimal('.001') for k,v in pending['expected'].items()))):
                 raise ValueError('Fresh post-actuation BACnet readback does not match')
             receipt = {'status': 'ACKNOWLEDGED_BY_BACNET_READBACK',
                        'intentId': pending['intentId'], 'commandSHA256': pending['commandSHA256'],
                        'observation': observation, 'synthetic': True, 'domainAdmission': False}
+            if self.policy is not None:
+                receipt['capabilityId']=self.policy.capability(grant['command'])['capabilityId']
+                receipt['confirmationScope']='ASSET_POSTCONDITION_ONLY'
             if self.recovery is not None:
                 self.recovery.record_readback(receipt)
             self.ledger.acknowledge(grant, receipt)
