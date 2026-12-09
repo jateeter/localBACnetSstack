@@ -39,9 +39,16 @@
   "actuationPath": "AGENTIC_DISPATCH_TO_NATIVE_AUTHORIZATION_TO_SIMULATED_ACTUATION_TO_BACNET_READBACK",
   "mcpRole": "OPTIONAL_GOVERNED_AGENT_CONTROL_CAPABILITY_NOT_A_REPLACEMENT_FOR_BACNET_SOURCE_OBSERVATIONS",
   "componentSimulator": "integration/realityengine/btm_simulator.py",
-  "componentSimulatorScope": "REDUCED_ORDER_INITIAL_COMPONENT_NOT_FULL_ASSET_SIMULATION",
+  "componentSimulatorScope": "NOMINAL_SIXTEEN_KIND_MODEL_INVENTORY_NOT_FULL_STANDARDS_CLASS_QUALIFICATION",
   "nativeComponentEvidence": "integration/realityengine/component-evidence.json",
   "workingCoverageAuthority": "BACNET_AS_FSGIM_SURROGATE",
   "surrogatePolicy": "integration/realityengine/fsgim-surrogate-policy.json",
-  "formalFsgimTextRequiredForCurrentWork": false
+  "formalFsgimTextRequiredForCurrentWork": false,
+  "controlProfiles": {
+    "default": "STORAGE_LEGACY",
+    "optIn": "PER_ASSET_NOMINAL_V1",
+    "authority": "INDEPENDENT_EXACT_OWNER_GRANT_AND_EXISTING_GUARDIAN",
+    "liveSpecialistBindingsQualified": false,
+    "breakerActuation": "DENIED_PENDING_CONTACT_AND_RECLOSURE_QUALIFICATION"
+  }
 }

@@ -157,3 +157,49 @@ is not a prerequisite for this nominal surrogate implementation.
 For a battery linked to an inverter, battery `loss_kw` is the complete chemical-to-AC (or AC-to-chemical) path rollup; inverter `loss_kw` is only its converter detail. These overlapping scopes must not be added. A hand-derived linked-path test distinguishes both loss values in charge and discharge.
 
 The source-pinned final model/native results and converter follow-up are published in `all-asset-model-evidence.json`; the original sixteen-kind qualification and retained freshness/concurrency failures live in CI `docs/handoffs/energy-infrastructure/bacnet-all-asset-model-evidence.json`.
+
+## Opt-in per-asset governed control
+
+Set private managed operator configuration `controlProfile` to
+`PER_ASSET_NOMINAL_V1` to select manifest-scoped controls for storage, flexible
+load, EVSE, HVAC, thermal storage, PV curtailment, EV connection and inverter
+enablement. Omission retains storage-only control and its three legacy tools.
+A different control profile cannot reopen existing owner state. Source/policy
+changes refuse old journals; no automatic authority migration, reset or retry.
+
+`bacnet.capabilities` describes only operations with every required explicit
+readback mapping. It supplies the owner-selected native OWL-S 1.1 RDF/XML
+Service/Profile/AtomicProcess/delegated-grounding representation and its digest.
+This structurally checked representation is not a semantic-reasoner proof,
+standard WSDL grounding for A2A, authenticated live binding or certificate.
+Discovery grants no permission. Critical loads, meters, transformer, clock,
+controller edits and protection reset have no remote operation in this profile.
+Breaker switching remains denied pending separate contact/reclosure qualification.
+
+The independently signed grant still binds the exact run, asset, operation,
+decimal value, deadline, peer and fresh collector epoch/sequence. Native policy
+checks power/thermal/capacity bounds using trusted profile and observations; the
+simulator independently enforces its envelope and protection. A committed effect
+stays pending until fresh BACnet observations confirm the exact per-asset
+postcondition. Binary states compare exactly; numeric readback has the declared
+BACnet REAL tolerance. This confirms the asset postcondition, not a new whole-
+facility electrical or metering qualification. Changed/clipped effects do not
+become false ACKs. Non-storage reopen uses the original committed receipt and
+new readback, without redispatch.
+
+`specialist_adapter.py` supplies a signature-preserving mapping at the existing
+MCP/A2A gateway's **post-authorization** stage. It requires the existing Guardian
+hook and a pinned authenticated MCP transport, consumes each task attempt once,
+and maps dispatch to working, not completed. Completion requires the native
+readback receipt joined to the original intent, command digest and capability.
+The adapter has no signing key and implements no A2A wire server or external task
+durability. Lost task context needs accountable native recovery. Existing domain
+A2A/OpenClaw advisory adapters remain advisory-only with no tool access; their
+model outputs must not be routed directly into this actuator stage. No live
+specialist, authority-role reassignment or organizational certificate is created.
+
+CI `scripts/test-bacnet-per-asset-control.py` tests actual pinned mTLS MCP, native
+SC and PE Sources with a deterministic stepped plant and scripted gateway caller.
+The managed-service suite separately checks explicit profile persistence and
+downgrade refusal. Full continuously operating universe, A2A wire/live-specialist
+bindings, wide operating modes, certification and admission remain separate.
