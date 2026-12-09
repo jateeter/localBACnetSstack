@@ -21,7 +21,7 @@ def sha(value): return hashlib.sha256(canonical(value)).hexdigest()
 
 def policy_sha():
     root=Path(__file__).parent
-    return hashlib.sha256((root/'source_control.py').read_bytes()+(root/'readback_recovery.py').read_bytes()+(root/'durable_plant.py').read_bytes()).hexdigest()
+    return hashlib.sha256((root/'source_control.py').read_bytes()+(root/'readback_recovery.py').read_bytes()+(root/'durable_plant.py').read_bytes()+(root/'capability_policy.py').read_bytes()).hexdigest()
 
 
 class RecoveryJournal:
@@ -200,11 +200,16 @@ class _Recorder:
 
 class RecoverableControl:
     def __init__(self,bridge,plant,plant_lock,publish,journal,authority_key,actuator_key,
-                 peer_sha256,battery_source,pcc_source):
+                 peer_sha256,battery_source,pcc_source,policy=None):
         self.bridge=bridge;self.plant=plant;self.plant_lock=plant_lock;self.journal=journal;self.boot=time.monotonic()
         self.arguments=(bridge,plant,plant_lock,publish,None,authority_key,actuator_key,
                         plant.profile['runId'],peer_sha256,battery_source,pcc_source)
+        self.policy=policy
         self.sessions={};self.reconciliation_errors={};self.reconcile_saved_acknowledgements()
+
+    def describe_capabilities(self):
+        if self.policy is not None:return self.policy.describe()
+        return {'profile':'STORAGE_LEGACY','capabilities':[{'assetId':'battery','operation':'dispatch_kw'}],'domainAdmission':False}
 
     def reconcile_saved_acknowledgements(self):
         for row in self.journal.rows():
@@ -223,7 +228,7 @@ class RecoverableControl:
         self.reconcile_saved_acknowledgements()
         ledger=_Ledger(self.journal);recorder=_Recorder(self.journal)
         args=list(self.arguments);args[4]=ledger
-        control=ReadbackControl(*args,recovery=recorder)
+        control=ReadbackControl(*args,recovery=recorder,policy=self.policy)
         try:
             result=control.dispatch(arguments,peer_sha256)
         except BaseException:
@@ -249,7 +254,7 @@ class RecoverableControl:
             raise ValueError('No matching committed simulated actuation; never automatically resubmit')
         args=list(self.arguments);args[4]=ledger
         recorder=_Recorder(self.journal);recorder.intent=intent_id
-        control=ReadbackControl(*args,recovery=recorder)
+        control=ReadbackControl(*args,recovery=recorder,policy=self.policy)
         original=row['context']['observation']
         age=max(0,int(time.time()*1000)-applied['appliedAtUtcMs'])/1000
         control.pending={'status':'PENDING_BACNET_READBACK','intentId':intent_id,

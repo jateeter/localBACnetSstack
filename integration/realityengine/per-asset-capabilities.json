@@ -1,0 +1,159 @@
+{
+  "profile": "PER_ASSET_NOMINAL_V1",
+  "policySHA256": "29f108d95217ee1036312d70a77c5b37188db5d3e01b2415eefa317aef6e6669",
+  "capabilities": [
+    {
+      "assetId": "flexible",
+      "assetKind": "flexible_load",
+      "operation": "set_load_kw",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.flexible.active_power_kw",
+        "synthetic.bacnet.allassets.controller.schedule_fraction"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "8f5492cb217bf44d89985ec525850beda843f111ec4214ef56f60e703c1334c4"
+    },
+    {
+      "assetId": "pv",
+      "assetKind": "pv",
+      "operation": "set_limit_fraction",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.pv.limit_fraction",
+        "synthetic.bacnet.allassets.pv.active_power_kw",
+        "synthetic.bacnet.allassets.pv.available_power_kw",
+        "synthetic.bacnet.allassets.inverter.enabled"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "08507aaddd9b27e998f93e6510216e2cb6cd3af7f54653aa6cb089157e67806b"
+    },
+    {
+      "assetId": "inverter",
+      "assetKind": "inverter",
+      "operation": "set_enabled",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.inverter.enabled",
+        "synthetic.bacnet.allassets.pv.active_power_kw"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "6c38dba6d57e4ce11a53f94f9ea6f245c768a792c156bcc81621a0dadc6cb9b8"
+    },
+    {
+      "assetId": "battery",
+      "assetKind": "storage",
+      "operation": "dispatch_kw",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.battery.active_power_kw",
+        "synthetic.bacnet.allassets.battery.stored_kwh"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "a549ba1b0f0f6ce8dce7a3461e42eff1ca95536f493d7b0553ec7e010e2caab6"
+    },
+    {
+      "assetId": "ev",
+      "assetKind": "ev",
+      "operation": "set_connected",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.ev.connected",
+        "synthetic.bacnet.allassets.evse.active_power_kw"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "38782543f9c8ac0a41be35ccccb2d7baf0abebf8cb47462a565276b8f14d36c3"
+    },
+    {
+      "assetId": "evse",
+      "assetKind": "evse",
+      "operation": "set_charge_kw",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.evse.active_power_kw",
+        "synthetic.bacnet.allassets.ev.connected",
+        "synthetic.bacnet.allassets.ev.stored_kwh"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "1992831613f0611911cb369ffd634116c32a7493b8f9e927e217f547ae23bf22"
+    },
+    {
+      "assetId": "hvac",
+      "assetKind": "hvac",
+      "operation": "set_load_kw",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.hvac.active_power_kw",
+        "synthetic.bacnet.allassets.hvac.temperature_degC"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "6cc480b569d8af226edecdfa9aaae6a674737d1f7104d78542f52280cd022832"
+    },
+    {
+      "assetId": "thermal",
+      "assetKind": "thermal_storage",
+      "operation": "dispatch_kw",
+      "confirmationScope": "ASSET_POSTCONDITION_ONLY",
+      "observations": [
+        "synthetic.bacnet.allassets.thermal.thermal_power_kw",
+        "synthetic.bacnet.allassets.thermal.stored_kwh",
+        "synthetic.bacnet.allassets.thermal.active_power_kw"
+      ],
+      "manifestSHA256": "0f90d5e6263be810435cf78ab0cb08a07c468a5dd6134f23aa253e90288f4c91",
+      "profile": "PER_ASSET_NOMINAL_V1",
+      "capabilityId": "248dcf835abcab53845cdabdd9ada8440ed730aadca21bad379114b8a0b9980f"
+    }
+  ],
+  "denied": [
+    {
+      "assetId": "pcc",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    },
+    {
+      "assetId": "meter",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    },
+    {
+      "assetId": "critical",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    },
+    {
+      "assetId": "transformer",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    },
+    {
+      "assetId": "breaker",
+      "reason": "SEPARATE_CONTACT_AND_RECLOSURE_QUALIFICATION_REQUIRED"
+    },
+    {
+      "assetId": "protection",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    },
+    {
+      "assetId": "controller",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    },
+    {
+      "assetId": "clock",
+      "reason": "NO_REMOTE_OPERATION_IN_PROFILE"
+    }
+  ],
+  "authority": "EXACT_INDEPENDENT_OWNER_SIGNATURE_REQUIRED",
+  "mcpTool": "bacnet.dispatch",
+  "completion": "FRESH_BACNET_READBACK_ONLY",
+  "domainAdmission": false,
+  "nativeRepresentation": {
+    "format": "OWL-S_1.1_RDF_XML",
+    "sha256": "a9a6fd5e5b0fe7f784d34fd90a369b9ab2c1b1c8005159284cd05dc72ecff00e",
+    "qualification": "STRUCTURAL_TEMPLATE_NOT_LIVE_CERTIFICATE_OR_REASONER_PROOF",
+    "path": "per-asset-services.owl"
+  },
+  "optInRequired": true
+}

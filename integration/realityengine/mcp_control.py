@@ -13,9 +13,11 @@ from btm_simulator import canonical
 VERSION = '2025-11-25'
 LIMIT = 16384
 TOOLS = [
+    {'name':'bacnet.capabilities','description':'Describe configured asset operations; grants no authority.',
+     'inputSchema':{'type':'object','properties':{},'additionalProperties':False}},
     {'name': 'bacnet.observe', 'description': 'Collect qualified BACnet points into allocated native PE Sources.',
      'inputSchema': {'type': 'object', 'properties': {}, 'additionalProperties': False}},
-    {'name': 'bacnet.dispatch', 'description': 'Apply one independently authorized synthetic storage intent; completion stays pending.',
+    {'name': 'bacnet.dispatch', 'description': 'Apply one independently authorized scoped synthetic asset intent; completion stays pending.',
      'inputSchema': {'type': 'object', 'properties': {'grant': {'type': 'object'}, 'signature': {'type': 'string'}},
                      'required': ['grant', 'signature'], 'additionalProperties': False}},
     {'name': 'bacnet.readback', 'description': 'Collect fresh BACnet evidence and confirm the exact pending intent.',
@@ -88,13 +90,15 @@ def server(control, context, peer_sha256):
                 elif method == 'tools/list':
                     if params:
                         raise ValueError('No tool pagination cursor supported')
-                    result = {'tools': TOOLS}
+                    result = {'tools':[t for t in TOOLS if t['name']!='bacnet.capabilities' or getattr(control,'policy',None) is not None]}
                 elif method == 'tools/call':
                     try:
                         if set(params) != {'name', 'arguments'}:
                             raise ValueError('Exact tool parameters required')
                         name, arguments = params['name'], params['arguments']
-                        if name == 'bacnet.observe' and arguments == {}:
+                        if name == 'bacnet.capabilities' and arguments == {}:
+                            value=control.describe_capabilities() if hasattr(control,'describe_capabilities') else {'profile':'STORAGE_LEGACY','domainAdmission':False}
+                        elif name == 'bacnet.observe' and arguments == {}:
                             value = control.bridge.collect()
                         elif name == 'bacnet.dispatch':
                             value = control.dispatch(arguments, peer)

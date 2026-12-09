@@ -44,15 +44,21 @@ def artifacts():
         contract['templates'].append({'kind':a['kind'],'assetId':a['id'],'signedOperations':sorted(ACTUATIONS.get(a['kind'],set())),'parameters':a.get('parameters',{}),'relationships':{k:a[k] for k in ['inverterId','evId','controlledAssetId'] if k in a},'observations':[{k:p[k] for k in ['property','unit']} for p in points if p['assetId']==a['id']],'modelEquation':EQUATIONS[a['kind']],'oracleTests':'test_asset_models.py','fullStandardsClassQualified':False})
     policy=json.loads((ROOT/'fsgim-surrogate-policy.json').read_text())
     policy['modelContract']={'path':'integration/realityengine/asset-model-contract.json','sha256':hashlib.sha256((json.dumps(contract,indent=2)+'\n').encode()).hexdigest()}
-    return {'all-assets-manifest.json':manifest,'asset-model-contract.json':contract,'fsgim-surrogate-policy.json':policy}
+    from capability_policy import CapabilityPolicy
+    capabilities=CapabilityPolicy(manifest).describe();representation=capabilities.pop('nativeRepresentation')
+    capabilities['nativeRepresentation']={k:v for k,v in representation.items() if k!='content'}
+    capabilities['nativeRepresentation']['path']='per-asset-services.owl'
+    capabilities['optInRequired']=True
+    return {'all-assets-manifest.json':manifest,'asset-model-contract.json':contract,'fsgim-surrogate-policy.json':policy,
+            'per-asset-capabilities.json':capabilities,'per-asset-services.owl':representation['content']}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--write',action='store_true');args=p.parse_args()
     for name,value in artifacts().items():
-        raw=json.dumps(value,indent=2)+'\n';path=ROOT/name
+        raw=value if isinstance(value,str) else json.dumps(value,indent=2)+'\n';path=ROOT/name
         if args.write:path.write_text(raw)
         elif not path.is_file() or path.read_text()!=raw:raise ValueError('Template drift: '+name)
-    print(json.dumps({'result':'PASS','artifacts':3,'runtimeStateWritten':False}))
+    print(json.dumps({'result':'PASS','artifacts':5,'runtimeStateWritten':False}))
 
 if __name__=='__main__':main()
